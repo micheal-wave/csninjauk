@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finn "karrigan" Andersen Tribute — Counter Strike Ninja (csninja)</title>
+  <meta name="description" content="Dedicated page to legendary Counter-Strike In-Game Leader Finn 'karrigan' Andersen on Counter Strike Ninja (csninja): 2x Major Champion, Intel Grand Slam winner, and Team Falcons IGL." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main>
+    <!-- Hero Banner -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">csninja://karrigan // igl hall of fame</span>
+          <h1 class="hero-title">Finn <span>"karrigan"</span> Andersen</h1>
+          <p class="hero-lead">
+            From Counter-Strike 1.6 prodigy to the architect of the greatest international squads in Counter-Strike history. Over sixteen years at Tier-1, karrigan proved that elite calling outlasts every meta shift.
+          </p>
+
+          <div class="panel" style="padding:1rem 1.2rem;margin-bottom:1.5rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.75rem;font-size:0.88rem;">
+            <div><span style="color:var(--text-muted);font-family:var(--font-mono);font-size:0.72rem;display:block;">BORN</span><strong id="k-born"></strong></div>
+            <div><span style="color:var(--text-muted);font-family:var(--font-mono);font-size:0.72rem;display:block;">NATIONALITY</span><strong id="k-nat"></strong></div>
+            <div><span style="color:var(--text-muted);font-family:var(--font-mono);font-size:0.72rem;display:block;">ROLE</span><strong id="k-role"></strong></div>
+            <div><span style="color:var(--text-muted);font-family:var(--font-mono);font-size:0.72rem;display:block;">CURRENT TEAM</span><strong id="k-team" style="color:var(--accent-gold);"></strong></div>
+          </div>
+
+          <div class="stat-strip" style="grid-template-columns:repeat(4,minmax(0,1fr));" id="k-stats"></div>
+        </div>
+
+        <div class="hero-visual karrigan-portrait-frame" style="border-color:rgba(239,68,68,0.45);">
+          <img src="assets/images/karrigan.png" alt="Finn karrigan Andersen player portrait" />
+          <div class="hero-hud-overlay">
+            <span style="color:#fca5a5;">2x MAJOR CHAMPION</span>
+            <span>ANTWERP '22 &bull; COLOGNE '26</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Major Championships Highlight -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">01 // Crown Jewels</span>
+            <h2 class="section-title">Two Historic Major Triumphs</h2>
+            <p class="section-desc">
+              Four years apart, across two powerhouse international organizations, karrigan etched his name onto Counter-Strike's biggest stage trophies.
+            </p>
+          </div>
+        </div>
+
+        <div class="card-grid-2">
+          <article class="panel panel-accent">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.7rem;">
+              <span class="tag tag-gold">Major #1 // May 2022</span>
+              <span class="tag">FaZe Clan</span>
+            </div>
+            <h3 style="font-size:1.5rem;margin-bottom:0.5rem;">PGL Major Antwerp 2022</h3>
+            <p style="color:var(--text-secondary);margin-bottom:0.8rem;">
+              After falling agonizingly short in Boston 2018, karrigan returned to FaZe Clan and guided rain, Twistzz, broky, and ropz past Natus Vincere in Antwerp—becoming the <strong>first In-Game Leader ever to win a Counter-Strike Major with an international roster</strong>.
+            </p>
+            <div class="tag tag-green">Milestone: HLTV IGL of the Year 2022 &amp; Intel Grand Slam S4</div>
+          </article>
+
+          <article class="panel" style="border-top:3px solid var(--accent-crimson);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.7rem;">
+              <span class="tag tag-t">Major #2 // June 2026</span>
+              <span class="tag">Team Falcons</span>
+            </div>
+            <h3 style="font-size:1.5rem;margin-bottom:0.5rem;">IEM Cologne Major 2026</h3>
+            <p style="color:var(--text-secondary);margin-bottom:0.8rem;">
+              Following a bold April 2026 transfer from FaZe to Team Falcons—reuniting with NiKo and coach zonic alongside AWPer m0NESY—karrigan orchestrated a ruthless <strong>3–0 Grand Final sweep over FURIA</strong> inside Cologne's Lanxess Arena.
+            </p>
+            <div class="tag tag-gold">Milestone: 2nd Major Title in Cathedral of CS</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Career Timeline -->
+    <section class="section" style="padding-top:1rem;">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">02 // 2010 – 2026</span>
+            <h2 class="section-title">Career Timeline</h2>
+            <p class="section-desc">
+              Every chapter of karrigan's 16-year Tier-1 journey across 1.6, CS:GO, and Counter-Strike 2.
+            </p>
+          </div>
+          <div class="filter-bar" style="margin:0;">
+            <button class="filter-btn active" data-era="all">All Eras</button>
+            <button class="filter-btn" data-era="majors">Major-Winning Eras</button>
+          </div>
+        </div>
+
+        <div class="timeline" id="k-timeline"></div>
+      </div>
+    </section>
+
+    <!-- Tactical Mind -->
+    <section class="section" style="padding-top:1rem;">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">03 // Playbook DNA</span>
+            <h2 class="section-title">What Makes karrigan's Calling Different</h2>
+          </div>
+        </div>
+        <div class="card-grid-4" id="k-traits"></div>
+      </div>
+    </section>
+
+    <!-- Interactive karrigan Quiz -->
+    <section class="section" style="padding-top:1rem;">
+      <div class="container">
+        <div class="inspector-shell">
+          <div class="section-header" style="margin-bottom:1.25rem;">
+            <div>
+              <span class="eyebrow">04 // Trivia Check</span>
+              <h2 class="section-title" style="margin-bottom:0.2rem;">Test Your karrigan Lore</h2>
+              <p class="section-desc">Three quick tactical history questions on the Captain.</p>
+            </div>
+            <div class="tag tag-gold" id="quiz-score-badge">SCORE: 0 / 3</div>
+          </div>
+          <div class="card-grid-3" id="k-quiz"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+    CSNINJA_UI.renderHeader('karrigan');
+    CSNINJA_UI.renderFooter();
+
+    const k = CSNINJA_DATA.karrigan;
+    document.getElementById('k-born').textContent = k.born;
+    document.getElementById('k-nat').textContent = k.nationality;
+    document.getElementById('k-role').textContent = k.role;
+    document.getElementById('k-team').textContent = k.currentTeam;
+
+    document.getElementById('k-stats').innerHTML = k.stats.map(s => `
+      <div class="stat-box">
+        <div class="stat-value">${s.value}</div>
+        <div class="stat-label">${s.label}</div>
+      </div>
+    `).join('');
+
+    const timelineEl = document.getElementById('k-timeline');
+    function renderTimeline(filter) {
+      const items = filter === 'majors'
+        ? k.timeline.filter(t => t.badge.includes('Major'))
+        : k.timeline;
+
+      timelineEl.innerHTML = items.map(item => `
+        <article class="timeline-item">
+          <div class="timeline-head">
+            <div>
+              <span class="tag tag-gold">${item.years}</span>
+              <strong style="margin-left:0.5rem;font-family:var(--font-display);font-size:1.2rem;text-transform:uppercase;">${item.era} — ${item.team}</strong>
+            </div>
+            <span class="tag ${item.badge.includes('Major') ? 'tag-t' : 'tag-ct'}">${item.badge}</span>
+          </div>
+          <p style="margin:0;color:var(--text-secondary);font-size:0.95rem;">${item.summary}</p>
+        </article>
+      `).join('');
+    }
+    renderTimeline('all');
+
+    document.querySelectorAll('[data-era]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-era]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderTimeline(btn.dataset.era);
+      });
+    });
+
+    document.getElementById('k-traits').innerHTML = k.traits.map(tr => `
+      <article class="panel panel-accent">
+        <span class="tag tag-ct" style="margin-bottom:0.6rem;">${tr.tag}</span>
+        <h3 style="font-size:1.15rem;margin-bottom:0.4rem;">${tr.title}</h3>
+        <p style="color:var(--text-secondary);font-size:0.9rem;margin:0;">${tr.desc}</p>
+      </article>
+    `).join('');
+
+    const quizEl = document.getElementById('k-quiz');
+    const answered = {};
+    function updateQuizScore() {
+      const correctCount = Object.values(answered).filter(Boolean).length;
+      document.getElementById('quiz-score-badge').textContent = `SCORE: ${correctCount} / ${k.trivia.length}`;
+    }
+
+    quizEl.innerHTML = k.trivia.map((item, qIdx) => `
+      <article class="panel" data-q="${qIdx}" style="display:flex;flex-direction:column;gap:0.65rem;">
+        <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--accent-gold);">QUESTION 0${qIdx + 1}</div>
+        <h3 style="font-size:1.05rem;margin:0;">${item.q}</h3>
+        <div style="display:grid;gap:0.45rem;margin-top:0.25rem;">
+          ${item.options.map((opt, oIdx) => `
+            <button class="guess-btn" style="font-size:0.82rem;text-transform:none;justify-content:flex-start;" data-qidx="${qIdx}" data-oidx="${oIdx}">${opt}</button>
+          `).join('')}
+        </div>
+        <p class="quiz-note" id="quiz-note-${qIdx}" style="margin:0.2rem 0 0;font-size:0.82rem;color:var(--text-secondary);display:none;"></p>
+      </article>
+    `).join('');
+
+    quizEl.querySelectorAll('[data-qidx]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const qIdx = Number(btn.dataset.qidx);
+        const oIdx = Number(btn.dataset.oidx);
+        if (qIdx in answered) return;
+
+        const q = k.trivia[qIdx];
+        const isCorrect = oIdx === q.answer;
+        answered[qIdx] = isCorrect;
+
+        const card = quizEl.querySelector(`[data-q="${qIdx}"]`);
+        card.querySelectorAll('button').forEach((b, idx) => {
+          b.disabled = true;
+          if (idx === q.answer) b.classList.add('correct');
+          else if (idx === oIdx && !isCorrect) b.classList.add('wrong');
+        });
+
+        const note = document.getElementById(`quiz-note-${qIdx}`);
+        note.style.display = 'block';
+        note.textContent = q.note;
+        updateQuizScore();
+      });
+    });
+  </script>
+</body>
+</html>

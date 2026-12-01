@@ -1,0 +1,443 @@
+(function () {
+  CSNINJA_UI.renderHeader('cases');
+  CSNINJA_UI.renderFooter();
+
+  const CASES = window.CSNINJA_CASES || [];
+  const STORAGE_KEY = 'csninja_case_sim_v1';
+
+  const TIER_META = {
+    'Mil-Spec': { color: '#4b69ff', glow: 'rgba(75, 105, 255, 0.28)', label: 'Mil-Spec Grade' },
+    'Restricted': { color: '#8847ff', glow: 'rgba(136, 71, 255, 0.30)', label: 'Restricted' },
+    'Classified': { color: '#d32ce6', glow: 'rgba(211, 44, 230, 0.32)', label: 'Classified' },
+    'Covert': { color: '#eb4b4b', glow: 'rgba(235, 75, 75, 0.36)', label: 'Covert' },
+    'Rare Special': { color: '#ffd700', glow: 'rgba(255, 215, 0, 0.40)', label: '★ Rare Special Item' }
+  };
+
+  const WEARS = [
+    { name: 'Factory New', short: 'FN', min: 0.00, max: 0.07, mult: 2.2 },
+    { name: 'Minimal Wear', short: 'MW', min: 0.07, max: 0.15, mult: 1.45 },
+    { name: 'Field-Tested', short: 'FT', min: 0.15, max: 0.38, mult: 1.0 },
+    { name: 'Well-Worn', short: 'WW', min: 0.38, max: 0.45, mult: 0.8 },
+    { name: 'Battle-Scarred', short: 'BS', min: 0.45, max: 0.99, mult: 0.65 }
+  ];
+
+  let store = loadStore();
+  let activeCase = CASES[2] || CASES[0]; // Default to Kilowatt Case
+  let isSpinning = false;
+  let sfxEnabled = true;
+  let quickOpen = false;
+  let activeTab = 'inventory';
+  let invFilter = 'all';
+  let sortMode = 'newest';
+
+  let audioCtx = null;
+
+  function loadStore() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (_) {}
+    return { opened: 0, spent: 0, soldCash: 0, golds: 0, reds: 0, inventory: [] };
+  }
+
+  function saveStore() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+    } catch (_) {}
+  }
+
+  function fmtUSD(num) {
+    const sign = num < 0 ? '-' : '';
+    return `${sign}$${Math.abs(num).toFixed(2)}`;
+  }
+
+  function playTick(pitch = 640, dur = 0.03, vol = 0.045) {
+    if (!sfxEnabled) return;
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(pitch, now);
+      gain.gain.setValueAtTime(vol, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + dur + 0.01);
+    } catch (_) {}
+  }
+
+  function playWinFanfare(tier) {
+    if (!sfxEnabled) return;
+    if (tier === 'Rare Special' || tier === 'Covert') {
+      [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+        setTimeout(() => playTick(freq, 0.24, 0.09), i * 90);
+      });
+    } else if (tier === 'Classified') {
+      playTick(587.33, 0.15, 0.07);
+      setTimeout(() => playTick(880, 0.2, 0.07), 90);
+    } else {
+      playTick(440, 0.1, 0.05);
+    }
+  }
+
+  function rollTier() {
+    const r = Math.random() * 100;
+    if (r < 0.26) return 'Rare Special';
+    if (r < 0.90) return 'Covert';
+    if (r < 4.10) return 'Classified';
+    if (r < 20.08) return 'Restricted';
+    return 'Mil-Spec';
+  }
+
+  function rollItem(caseObj, forcedTier = null) {
+    const tier = forcedTier || rollTier();
+    let pool = tier === 'Rare Special'
+      ? caseObj.rareItems
+      : caseObj.items.filter(i => i.tier === tier);
+
+    if (!pool.length) pool = caseObj.items;
+    const base = pool[Math.floor(Math.random() * pool.length)];
+
+    // Roll wear & float
+    const wearRoll = Math.random();
+    let wear = WEARS[2];
+    if (wearRoll < 0.07) wear = WEARS[0];
+    else if (wearRoll < 0.24) wear = WEARS[1];
+    else if (wearRoll < 0.67) wear = WEARS[2];
+    else if (wearRoll < 0.84) wear = WEARS[3];
+    else wear = WEARS[4];
+
+    const floatVal = +(wear.min + Math.random() * (wear.max - wear.min)).toFixed(4);
+    const statTrak = Math.random() < 0.10;
+    const stMult = statTrak ? 1.85 : 1.0;
+    const price = +(base.basePrice * wear.mult * stMult).toFixed(2);
+
+    return {
+      uid: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      caseName: caseObj.name,
+      name: statTrak ? `StatTrak™ ${base.name}` : base.name,
+      tier: base.tier,
+      image: base.image,
+      wear: wear.name,
+      wearShort: wear.short,
+      floatVal,
+      statTrak,
+      price
+    };
+  }
+
+  function renderCaseSelector() {
+    const el = document.getElementById('case-selector');
+    el.innerHTML = CASES.map(c => `
+      <button class="case-card-btn ${c.id === activeCase.id ? 'active' : ''}" data-case-id="${c.id}" type="button">
+        <img src="${c.image}" alt="${c.name}" />
+        <span class="case-card-name">${c.name}</span>
+        <span style="font-family:var(--font-mono);font-size:0.7rem;color:var(--accent-gold);">${fmtUSD(c.casePrice)} + $2.49 key</span>
+      </button>
+    `).join('');
+
+    el.querySelectorAll('[data-case-id]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (isSpinning) return;
+        activeCase = CASES.find(c => c.id === btn.dataset.caseId) || activeCase;
+        renderCaseSelector();
+        renderActiveCaseHeader();
+        seedIdleTrack();
+        renderContents();
+      });
+    });
+  }
+
+  function renderActiveCaseHeader() {
+    document.getElementById('active-case-img').src = activeCase.image;
+    document.getElementById('active-case-img').alt = activeCase.name;
+    document.getElementById('active-case-name').textContent = activeCase.name;
+    document.getElementById('active-case-meta').textContent =
+      `RELEASE: ${activeCase.releaseDate} · ${activeCase.items.length} WEAPON SKINS · ${activeCase.rareItems.length} RARE SPECIALS · COST: ${fmtUSD(activeCase.casePrice + activeCase.keyPrice)}`;
+  }
+
+  function tileHtml(item, maskRare = true) {
+    const meta = TIER_META[item.tier] || TIER_META['Mil-Spec'];
+    if (maskRare && item.tier === 'Rare Special') {
+      return `
+        <div class="roulette-tile" style="--rarity-color:${meta.color};--rarity-glow:${meta.glow};">
+          <div class="gold-special-emblem">★</div>
+          <div class="roulette-tile-name" style="color:#ffd700;">★ Rare Special Item ★</div>
+        </div>
+      `;
+    }
+    return `
+      <div class="roulette-tile" style="--rarity-color:${meta.color};--rarity-glow:${meta.glow};">
+        <img src="${item.image}" alt="${item.name}" />
+        <div class="roulette-tile-name">${item.name}</div>
+      </div>
+    `;
+  }
+
+  function seedIdleTrack() {
+    const track = document.getElementById('roulette-track');
+    track.style.transition = 'none';
+    track.style.transform = 'translateX(-830px)';
+    const previewTiles = Array.from({ length: 16 }, () => rollItem(activeCase));
+    track.innerHTML = previewTiles.map(it => tileHtml(it, true)).join('');
+  }
+
+  function updateStats() {
+    const invVal = store.inventory.reduce((acc, it) => acc + it.price, 0);
+    const totalReturn = invVal + store.soldCash;
+    const net = totalReturn - store.spent;
+
+    document.getElementById('sim-opened').textContent = store.opened;
+    document.getElementById('sim-spent').textContent = fmtUSD(store.spent);
+    document.getElementById('sim-inv-val').textContent = fmtUSD(totalReturn);
+    const profitEl = document.getElementById('sim-profit');
+    profitEl.textContent = (net >= 0 ? '+' : '') + fmtUSD(net);
+    profitEl.style.color = net >= 0 ? 'var(--accent-emerald)' : '#fca5a5';
+    document.getElementById('sim-rares').textContent = `${store.golds} / ${store.reds}`;
+    document.getElementById('inv-count').textContent = store.inventory.length;
+  }
+
+  function showReveal(winItem) {
+    const meta = TIER_META[winItem.tier] || TIER_META['Mil-Spec'];
+    const mount = document.getElementById('unbox-reveal-mount');
+    mount.innerHTML = `
+      <div class="unbox-reveal" style="--rarity-color:${meta.color};--rarity-glow:${meta.glow};">
+        <div class="unbox-reveal-left">
+          <img src="${winItem.image}" alt="${winItem.name}" />
+          <div>
+            <span class="tag" style="background:${meta.glow};color:${meta.color};border:1px solid ${meta.color};margin-bottom:0.35rem;">${meta.label}</span>
+            <h3 style="margin:0.15rem 0;font-size:1.35rem;">${winItem.name}</h3>
+            <div style="font-family:var(--font-mono);font-size:0.78rem;color:var(--text-secondary);">
+              ${winItem.wear} (${winItem.wearShort}) · Float ${winItem.floatVal.toFixed(4)} · ${winItem.caseName}
+            </div>
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-family:var(--font-display);font-size:1.75rem;font-weight:700;color:var(--accent-gold);">${fmtUSD(winItem.price)}</div>
+          <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-muted);">ADDED TO STASH</div>
+        </div>
+      </div>
+    `;
+  }
+
+  function commitUnbox(winItem) {
+    store.opened += 1;
+    store.spent = +(store.spent + activeCase.casePrice + activeCase.keyPrice).toFixed(2);
+    if (winItem.tier === 'Rare Special') store.golds += 1;
+    if (winItem.tier === 'Covert') store.reds += 1;
+    store.inventory.unshift(winItem);
+    saveStore();
+    updateStats();
+    renderInventory();
+  }
+
+  function spinOneCase() {
+    if (isSpinning) return;
+    const winItem = rollItem(activeCase);
+
+    if (quickOpen) {
+      commitUnbox(winItem);
+      showReveal(winItem);
+      playWinFanfare(winItem.tier);
+      return;
+    }
+
+    isSpinning = true;
+    document.getElementById('open-case-btn').disabled = true;
+    document.getElementById('open-5-btn').disabled = true;
+
+    const WIN_INDEX = 46;
+    const TOTAL_TILES = 56;
+    const TILE_STEP = 166; // 156px tile + 10px gap
+    const track = document.getElementById('roulette-track');
+
+    const tiles = Array.from({ length: TOTAL_TILES }, (_, i) => (i === WIN_INDEX ? winItem : rollItem(activeCase)));
+    track.style.transition = 'none';
+    track.style.transform = 'translateX(0px)';
+    track.innerHTML = tiles.map(t => tileHtml(t, true)).join('');
+
+    // Force layout flush before applying transition
+    void track.offsetWidth;
+
+    const jitter = Math.floor(Math.random() * 96) - 48; // land realistically inside winning tile
+    const targetOffset = -(WIN_INDEX * TILE_STEP + 78 + jitter);
+    track.style.transition = 'transform 4.4s cubic-bezier(0.08, 0.88, 0.14, 1)';
+    track.style.transform = `translateX(${targetOffset}px)`;
+
+    // Tick sound schedule matching cubic-bezier deceleration
+    const tickTimes = [120, 220, 320, 440, 580, 740, 920, 1140, 1400, 1700, 2060, 2480, 2960, 3480, 3980];
+    tickTimes.forEach(ms => setTimeout(() => { if (isSpinning) playTick(720, 0.025, 0.04); }, ms));
+
+    setTimeout(() => {
+      isSpinning = false;
+      document.getElementById('open-case-btn').disabled = false;
+      document.getElementById('open-5-btn').disabled = false;
+      commitUnbox(winItem);
+      showReveal(winItem);
+      playWinFanfare(winItem.tier);
+    }, 4500);
+  }
+
+  function openFiveCases() {
+    if (isSpinning) return;
+    let best = null;
+    for (let i = 0; i < 5; i++) {
+      const pull = rollItem(activeCase);
+      commitUnbox(pull);
+      if (!best || pull.price > best.price) best = pull;
+    }
+    if (best) {
+      showReveal(best);
+      playWinFanfare(best.tier);
+    }
+  }
+
+  function renderInventory() {
+    const grid = document.getElementById('inventory-grid');
+    let list = [...store.inventory];
+
+    if (invFilter === 'high') {
+      list = list.filter(i => i.tier === 'Rare Special' || i.tier === 'Covert');
+    } else if (invFilter !== 'all') {
+      list = list.filter(i => i.tier === invFilter);
+    }
+
+    if (sortMode === 'value') {
+      list.sort((a, b) => b.price - a.price);
+    }
+
+    if (!list.length) {
+      grid.innerHTML = `
+        <div class="panel" style="grid-column:1 / -1;text-align:center;color:var(--text-muted);padding:2.2rem;">
+          No skins in this view yet. Click <strong>Unlock &amp; Spin Case</strong> above to start unboxing!
+        </div>
+      `;
+      return;
+    }
+
+    grid.innerHTML = list.map(it => {
+      const meta = TIER_META[it.tier] || TIER_META['Mil-Spec'];
+      return `
+        <article class="skin-card" style="--rarity-color:${meta.color};">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:0.68rem;">
+            <span style="color:${meta.color};font-weight:700;">${it.wearShort} · ${it.floatVal.toFixed(3)}</span>
+            <span style="color:var(--accent-gold);font-weight:700;">${fmtUSD(it.price)}</span>
+          </div>
+          <img src="${it.image}" alt="${it.name}" />
+          <div style="font-size:0.82rem;font-weight:600;line-height:1.25;">${it.name}</div>
+          <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:0.35rem;">
+            <span style="font-family:var(--font-mono);font-size:0.66rem;color:var(--text-muted);">${it.caseName}</span>
+            <button class="filter-btn" data-sell-uid="${it.uid}" type="button" style="padding:0.2rem 0.5rem;font-size:0.68rem;">Sell</button>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    grid.querySelectorAll('[data-sell-uid]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = store.inventory.findIndex(x => x.uid === btn.dataset.sellUid);
+        if (idx >= 0) {
+          store.soldCash = +(store.soldCash + store.inventory[idx].price).toFixed(2);
+          store.inventory.splice(idx, 1);
+          saveStore();
+          updateStats();
+          renderInventory();
+        }
+      });
+    });
+  }
+
+  function renderContents() {
+    const grid = document.getElementById('contents-grid');
+    const all = [
+      ...activeCase.rareItems.slice(0, 6),
+      ...activeCase.items.slice().reverse()
+    ];
+
+    grid.innerHTML = all.map(it => {
+      const meta = TIER_META[it.tier] || TIER_META['Mil-Spec'];
+      return `
+        <article class="skin-card" style="--rarity-color:${meta.color};">
+          <div style="font-family:var(--font-mono);font-size:0.68rem;color:${meta.color};font-weight:700;">${meta.label}</div>
+          <img src="${it.image}" alt="${it.name}" />
+          <div style="font-size:0.84rem;font-weight:600;line-height:1.25;">${it.name}</div>
+          <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-muted);margin-top:auto;">Base ~${fmtUSD(it.basePrice)}</div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  // Controls
+  document.getElementById('open-case-btn').addEventListener('click', spinOneCase);
+  document.getElementById('open-5-btn').addEventListener('click', openFiveCases);
+
+  document.getElementById('case-sfx-btn').addEventListener('click', (e) => {
+    sfxEnabled = !sfxEnabled;
+    e.currentTarget.textContent = `SFX: ${sfxEnabled ? 'ON' : 'OFF'}`;
+  });
+
+  document.getElementById('case-quick-btn').addEventListener('click', (e) => {
+    quickOpen = !quickOpen;
+    e.currentTarget.textContent = `Quick Open: ${quickOpen ? 'ON' : 'OFF'}`;
+    e.currentTarget.classList.toggle('active', quickOpen);
+  });
+
+  document.getElementById('case-reset-btn').addEventListener('click', () => {
+    store = { opened: 0, spent: 0, soldCash: 0, golds: 0, reds: 0, inventory: [] };
+    saveStore();
+    updateStats();
+    renderInventory();
+    document.getElementById('unbox-reveal-mount').innerHTML = '';
+  });
+
+  document.querySelectorAll('[data-sim-tab]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-sim-tab]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeTab = btn.dataset.simTab;
+      document.getElementById('tab-inventory').style.display = activeTab === 'inventory' ? 'block' : 'none';
+      document.getElementById('tab-contents').style.display = activeTab === 'contents' ? 'block' : 'none';
+    });
+  });
+
+  document.querySelectorAll('[data-inv-filter]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-inv-filter]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      invFilter = btn.dataset.invFilter;
+      renderInventory();
+    });
+  });
+
+  document.getElementById('sort-inv-btn').addEventListener('click', (e) => {
+    sortMode = sortMode === 'newest' ? 'value' : 'newest';
+    e.currentTarget.textContent = `Sort: ${sortMode === 'newest' ? 'Newest' : 'Highest Value'}`;
+    renderInventory();
+  });
+
+  document.getElementById('sell-blues-btn').addEventListener('click', () => {
+    const keep = [];
+    let gained = 0;
+    for (const it of store.inventory) {
+      if (it.tier === 'Mil-Spec') gained += it.price;
+      else keep.push(it);
+    }
+    if (gained > 0) {
+      store.soldCash = +(store.soldCash + gained).toFixed(2);
+      store.inventory = keep;
+      saveStore();
+      updateStats();
+      renderInventory();
+    }
+  });
+
+  renderCaseSelector();
+  renderActiveCaseHeader();
+  seedIdleTrack();
+  updateStats();
+  renderInventory();
+  renderContents();
+})();

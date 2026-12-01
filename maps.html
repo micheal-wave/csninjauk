@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CS2 Maps &amp; Callouts Atlas — Counter Strike Ninja (csninja)</title>
+  <meta name="description" content="Explore CS2 Active Duty and Reserve maps on Counter Strike Ninja (csninja): interactive radar blueprints, callouts, smoke setups, and CT/T splits." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">csninja://maps // tactical atlas</span>
+          <h1 class="section-title">Counter-Strike 2 Maps &amp; Callouts</h1>
+          <p class="section-desc">
+            Select any map below to inspect its interactive tactical radar, site callouts, CT/T balance, key utility, and how Finn "karrigan" Andersen approaches the arena.
+          </p>
+        </div>
+        <a href="guess-the-map.html" class="btn btn-primary">Test Yourself in Guess the Map</a>
+      </div>
+
+      <!-- Interactive Inspector -->
+      <section class="inspector-shell" id="map-inspector" aria-live="polite"></section>
+
+      <!-- Filter Bar -->
+      <div class="filter-bar" role="tablist" aria-label="Filter maps by pool">
+        <button class="filter-btn active" data-filter="All">All Maps (12)</button>
+        <button class="filter-btn" data-filter="Active Duty">Active Duty (7)</button>
+        <button class="filter-btn" data-filter="Reserves">Classic / Reserves (5)</button>
+      </div>
+
+      <!-- Map Cards Grid -->
+      <div class="card-grid-3" id="maps-grid"></div>
+    </div>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+    CSNINJA_UI.renderHeader('maps');
+    CSNINJA_UI.renderFooter();
+
+    const maps = CSNINJA_DATA.maps;
+    const inspectorEl = document.getElementById('map-inspector');
+    const gridEl = document.getElementById('maps-grid');
+    let activeFilter = 'All';
+    let selectedMapId = (window.location.hash || '').replace('#', '') || 'mirage';
+    if (!maps.some(m => m.id === selectedMapId)) selectedMapId = 'mirage';
+
+    function renderInspector(map) {
+      inspectorEl.innerHTML = `
+        <div class="inspector-grid">
+          <div>
+            <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;margin-bottom:0.75rem;">
+              <span class="tag ${map.pool === 'Active Duty' ? 'tag-gold' : 'tag-ct'}">${map.pool}</span>
+              <span class="tag">${map.code}</span>
+              <span class="tag">${map.setting}</span>
+            </div>
+            <h2 style="font-size:2.1rem;text-transform:uppercase;margin-bottom:0.4rem;">${map.name}</h2>
+            <p style="color:var(--text-secondary);margin-bottom:1.1rem;">${map.focus}</p>
+
+            <div class="map-thumb" style="border-radius:var(--radius-md);border:1px solid var(--border-subtle);margin-bottom:1.1rem;">
+              <img src="${map.image}" alt="${map.name} environment view" />
+            </div>
+
+            <div class="panel" style="padding:1rem;margin-bottom:0.9rem;">
+              <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:0.76rem;">
+                <span style="color:var(--accent-ct);">CT WIN RATE ~${map.ctSplit}%</span>
+                <span style="color:var(--accent-gold);">T WIN RATE ~${map.tSplit}%</span>
+              </div>
+              <div class="split-bar">
+                <div class="split-ct" style="width:${map.ctSplit}%"></div>
+                <div class="split-t" style="width:${map.tSplit}%"></div>
+              </div>
+            </div>
+
+            <div class="panel" style="padding:1rem;border-left:3px solid var(--accent-crimson);">
+              <strong style="font-family:var(--font-mono);font-size:0.74rem;color:#fca5a5;text-transform:uppercase;">karrigan's Playbook Note</strong>
+              <p style="margin:0.35rem 0 0;color:var(--text-secondary);font-size:0.9rem;">${map.karriganNote}</p>
+            </div>
+          </div>
+
+          <div>
+            <div class="radar-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.6rem;font-family:var(--font-mono);font-size:0.74rem;color:var(--text-muted);">
+                <span>TACTICAL RADAR SCHEMATIC</span>
+                <span>${map.code.toUpperCase()}</span>
+              </div>
+              ${CSNINJA_UI.renderRadarSvg(map, { showLabels: true })}
+            </div>
+
+            <div class="callout-list">
+              <div class="callout-group">
+                <h4>A-Site</h4>
+                <div class="callout-chips">${map.callouts.aSite.map(c => `<span class="callout-chip">${c}</span>`).join('')}</div>
+              </div>
+              <div class="callout-group">
+                <h4>B-Site</h4>
+                <div class="callout-chips">${map.callouts.bSite.map(c => `<span class="callout-chip">${c}</span>`).join('')}</div>
+              </div>
+              <div class="callout-group">
+                <h4>Mid / Other</h4>
+                <div class="callout-chips">${map.callouts.mid.map(c => `<span class="callout-chip">${c}</span>`).join('')}</div>
+              </div>
+            </div>
+
+            <div class="panel" style="margin-top:0.9rem;padding:1rem;">
+              <strong style="font-family:var(--font-mono);font-size:0.74rem;color:var(--accent-gold);text-transform:uppercase;">Essential Utility Setup</strong>
+              <p style="margin:0.35rem 0 0;color:var(--text-secondary);font-size:0.9rem;">${map.proUtility}</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderGrid() {
+      const filtered = activeFilter === 'All' ? maps : maps.filter(m => m.pool === activeFilter);
+      gridEl.innerHTML = filtered.map(m => `
+        <article class="map-card ${m.id === selectedMapId ? 'selected' : ''}" data-map-id="${m.id}" style="cursor:pointer;">
+          <div class="map-thumb">
+            <img src="${m.image}" alt="${m.name} preview" />
+            <span class="tag ${m.pool === 'Active Duty' ? 'tag-gold' : 'tag-ct'} map-thumb-badge">${m.pool}</span>
+          </div>
+          <div class="map-card-body">
+            <div class="map-card-title">
+              <h3>${m.name}</h3>
+              <span class="tag">${m.code}</span>
+            </div>
+            <p style="color:var(--text-secondary);font-size:0.88rem;margin:0;">${m.tagline}</p>
+            <div style="margin-top:auto;padding-top:0.6rem;display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:0.72rem;color:var(--accent-gold);">
+              <span>${m.setting}</span>
+              <span>INSPECT &rarr;</span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      gridEl.querySelectorAll('[data-map-id]').forEach(card => {
+        card.addEventListener('click', () => {
+          selectedMapId = card.dataset.mapId;
+          window.history.replaceState(null, '', `#${selectedMapId}`);
+          const found = maps.find(m => m.id === selectedMapId);
+          if (found) renderInspector(found);
+          renderGrid();
+          inspectorEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeFilter = btn.dataset.filter;
+        renderGrid();
+      });
+    });
+
+    renderInspector(maps.find(m => m.id === selectedMapId));
+    renderGrid();
+  </script>
+</body>
+</html>
