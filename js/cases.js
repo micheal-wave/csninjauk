@@ -3,14 +3,14 @@
   CSNINJA_UI.renderFooter();
 
   const CASES = window.CSNINJA_CASES || [];
-  const STORAGE_KEY = 'csninja_case_sim_v1';
+  const STORAGE_KEY = 'csninja_case_sim_v2';
 
   const TIER_META = {
-    'Mil-Spec': { color: '#4b69ff', glow: 'rgba(75, 105, 255, 0.28)', label: 'Mil-Spec Grade' },
-    'Restricted': { color: '#8847ff', glow: 'rgba(136, 71, 255, 0.30)', label: 'Restricted' },
-    'Classified': { color: '#d32ce6', glow: 'rgba(211, 44, 230, 0.32)', label: 'Classified' },
-    'Covert': { color: '#eb4b4b', glow: 'rgba(235, 75, 75, 0.36)', label: 'Covert' },
-    'Rare Special': { color: '#ffd700', glow: 'rgba(255, 215, 0, 0.40)', label: '★ Rare Special Item' }
+    'Mil-Spec': { color: '#4b69ff', glow: 'rgba(75, 105, 255, 0.28)', label: 'High Grade / Mil-Spec' },
+    'Restricted': { color: '#8847ff', glow: 'rgba(136, 71, 255, 0.30)', label: 'Holo / Restricted' },
+    'Classified': { color: '#d32ce6', glow: 'rgba(211, 44, 230, 0.32)', label: 'Foil-Gold / Classified' },
+    'Covert': { color: '#eb4b4b', glow: 'rgba(235, 75, 75, 0.36)', label: 'Legacy Gold / Covert' },
+    'Rare Special': { color: '#ffd700', glow: 'rgba(255, 215, 0, 0.42)', label: '★ Rare Special Item' }
   };
 
   const WEARS = [
@@ -21,8 +21,9 @@
     { name: 'Battle-Scarred', short: 'BS', min: 0.45, max: 0.99, mult: 0.65 }
   ];
 
+  const urlCaseId = new URLSearchParams(window.location.search).get('case');
   let store = loadStore();
-  let activeCase = CASES[2] || CASES[0]; // Default to Kilowatt Case
+  let activeCase = CASES.find(c => c.id === urlCaseId) || CASES[0]; // Defaults to karrigan Shrine Capsule
   let isSpinning = false;
   let sfxEnabled = true;
   let quickOpen = false;
@@ -49,6 +50,15 @@
   function fmtUSD(num) {
     const sign = num < 0 ? '-' : '';
     return `${sign}$${Math.abs(num).toFixed(2)}`;
+  }
+
+  function safeFileName(name) {
+    return name
+      .replace(/[★™|()]/g, '')
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '') + '.png';
   }
 
   function playTick(pitch = 640, dur = 0.03, vol = 0.045) {
@@ -85,10 +95,10 @@
 
   function rollTier() {
     const r = Math.random() * 100;
-    if (r < 0.26) return 'Rare Special';
-    if (r < 0.90) return 'Covert';
-    if (r < 4.10) return 'Classified';
-    if (r < 20.08) return 'Restricted';
+    if (r < 0.65) return 'Rare Special';
+    if (r < 2.25) return 'Covert';
+    if (r < 7.50) return 'Classified';
+    if (r < 24.0) return 'Restricted';
     return 'Mil-Spec';
   }
 
@@ -101,7 +111,23 @@
     if (!pool.length) pool = caseObj.items;
     const base = pool[Math.floor(Math.random() * pool.length)];
 
-    // Roll wear & float
+    if (caseObj.isCapsule) {
+      return {
+        uid: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        caseName: caseObj.name,
+        isSticker: true,
+        name: base.name,
+        tier: base.tier,
+        image: base.image,
+        wear: 'Unapplied Autograph',
+        wearShort: 'STICKER',
+        floatVal: 0,
+        statTrak: false,
+        price: +base.basePrice.toFixed(2)
+      };
+    }
+
+    // Roll wear & float for weapon skins
     const wearRoll = Math.random();
     let wear = WEARS[2];
     if (wearRoll < 0.07) wear = WEARS[0];
@@ -118,6 +144,7 @@
     return {
       uid: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
       caseName: caseObj.name,
+      isSticker: false,
       name: statTrak ? `StatTrak™ ${base.name}` : base.name,
       tier: base.tier,
       image: base.image,
@@ -131,13 +158,19 @@
 
   function renderCaseSelector() {
     const el = document.getElementById('case-selector');
-    el.innerHTML = CASES.map(c => `
-      <button class="case-card-btn ${c.id === activeCase.id ? 'active' : ''}" data-case-id="${c.id}" type="button">
-        <img src="${c.image}" alt="${c.name}" />
-        <span class="case-card-name">${c.name}</span>
-        <span style="font-family:var(--font-mono);font-size:0.7rem;color:var(--accent-gold);">${fmtUSD(c.casePrice)} + $2.49 key</span>
-      </button>
-    `).join('');
+    el.innerHTML = CASES.map(c => {
+      const priceLine = c.isCapsule
+        ? `${fmtUSD(c.casePrice)} · Keyless`
+        : `${fmtUSD(c.casePrice)} + $2.49 key`;
+      return `
+        <button class="case-card-btn ${c.id === activeCase.id ? 'active' : ''} ${c.isCapsule ? 'is-shrine-crate' : ''}" data-case-id="${c.id}" type="button">
+          ${c.isCapsule ? '<span class="tag tag-gold" style="font-size:0.6rem;padding:0.12rem 0.4rem;">SHRINE CRATE</span>' : ''}
+          <img src="${c.image}" alt="${c.name}" />
+          <span class="case-card-name">${c.name}</span>
+          <span style="font-family:var(--font-mono);font-size:0.68rem;color:var(--accent-gold);">${priceLine}</span>
+        </button>
+      `;
+    }).join('');
 
     el.querySelectorAll('[data-case-id]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -155,8 +188,17 @@
     document.getElementById('active-case-img').src = activeCase.image;
     document.getElementById('active-case-img').alt = activeCase.name;
     document.getElementById('active-case-name').textContent = activeCase.name;
-    document.getElementById('active-case-meta').textContent =
-      `RELEASE: ${activeCase.releaseDate} · ${activeCase.items.length} WEAPON SKINS · ${activeCase.rareItems.length} RARE SPECIALS · COST: ${fmtUSD(activeCase.casePrice + activeCase.keyPrice)}`;
+    const openBtn = document.getElementById('open-case-btn');
+
+    if (activeCase.isCapsule) {
+      openBtn.textContent = 'Open & Spin Sticker Capsule';
+      document.getElementById('active-case-meta').textContent =
+        `SHRINE EDITION · 15 KARRIGAN MAJOR STICKERS · DOWNLOADABLE PNGs · KEYLESS (${fmtUSD(activeCase.casePrice)})`;
+    } else {
+      openBtn.textContent = 'Unlock & Spin Case';
+      document.getElementById('active-case-meta').textContent =
+        `RELEASE: ${activeCase.releaseDate} · ${activeCase.items.length} WEAPON SKINS · ${activeCase.rareItems.length} RARE SPECIALS · COST: ${fmtUSD(activeCase.casePrice + activeCase.keyPrice)}`;
+    }
   }
 
   function tileHtml(item, maskRare = true) {
@@ -165,7 +207,7 @@
       return `
         <div class="roulette-tile" style="--rarity-color:${meta.color};--rarity-glow:${meta.glow};">
           <div class="gold-special-emblem">★</div>
-          <div class="roulette-tile-name" style="color:#ffd700;">★ Rare Special Item ★</div>
+          <div class="roulette-tile-name" style="color:#ffd700;">${item.isSticker ? '★ Champion Gold ★' : '★ Rare Special Item ★'}</div>
         </div>
       `;
     }
@@ -203,6 +245,14 @@
   function showReveal(winItem) {
     const meta = TIER_META[winItem.tier] || TIER_META['Mil-Spec'];
     const mount = document.getElementById('unbox-reveal-mount');
+    const subline = winItem.isSticker
+      ? `karrigan Major Autograph · Downloadable PNG · ${winItem.caseName}`
+      : `${winItem.wear} (${winItem.wearShort}) · Float ${winItem.floatVal.toFixed(4)} · ${winItem.caseName}`;
+
+    const downloadBtnHtml = winItem.isSticker
+      ? `<a href="${winItem.image}" download="${safeFileName(winItem.name)}" class="btn btn-primary" style="padding:0.5rem 1rem;font-size:0.8rem;margin-top:0.45rem;">⇩ Download Sticker PNG</a>`
+      : '';
+
     mount.innerHTML = `
       <div class="unbox-reveal" style="--rarity-color:${meta.color};--rarity-glow:${meta.glow};">
         <div class="unbox-reveal-left">
@@ -211,8 +261,9 @@
             <span class="tag" style="background:${meta.glow};color:${meta.color};border:1px solid ${meta.color};margin-bottom:0.35rem;">${meta.label}</span>
             <h3 style="margin:0.15rem 0;font-size:1.35rem;">${winItem.name}</h3>
             <div style="font-family:var(--font-mono);font-size:0.78rem;color:var(--text-secondary);">
-              ${winItem.wear} (${winItem.wearShort}) · Float ${winItem.floatVal.toFixed(4)} · ${winItem.caseName}
+              ${subline}
             </div>
+            ${downloadBtnHtml}
           </div>
         </div>
         <div style="text-align:right;">
@@ -251,7 +302,7 @@
 
     const WIN_INDEX = 46;
     const TOTAL_TILES = 56;
-    const TILE_STEP = 166; // 156px tile + 10px gap
+    const TILE_STEP = 166;
     const track = document.getElementById('roulette-track');
 
     const tiles = Array.from({ length: TOTAL_TILES }, (_, i) => (i === WIN_INDEX ? winItem : rollItem(activeCase)));
@@ -259,15 +310,13 @@
     track.style.transform = 'translateX(0px)';
     track.innerHTML = tiles.map(t => tileHtml(t, true)).join('');
 
-    // Force layout flush before applying transition
     void track.offsetWidth;
 
-    const jitter = Math.floor(Math.random() * 96) - 48; // land realistically inside winning tile
+    const jitter = Math.floor(Math.random() * 96) - 48;
     const targetOffset = -(WIN_INDEX * TILE_STEP + 78 + jitter);
     track.style.transition = 'transform 4.4s cubic-bezier(0.08, 0.88, 0.14, 1)';
     track.style.transform = `translateX(${targetOffset}px)`;
 
-    // Tick sound schedule matching cubic-bezier deceleration
     const tickTimes = [120, 220, 320, 440, 580, 740, 920, 1140, 1400, 1700, 2060, 2480, 2960, 3480, 3980];
     tickTimes.forEach(ms => setTimeout(() => { if (isSpinning) playTick(720, 0.025, 0.04); }, ms));
 
@@ -299,7 +348,9 @@
     const grid = document.getElementById('inventory-grid');
     let list = [...store.inventory];
 
-    if (invFilter === 'high') {
+    if (invFilter === 'stickers') {
+      list = list.filter(i => i.isSticker);
+    } else if (invFilter === 'high') {
       list = list.filter(i => i.tier === 'Rare Special' || i.tier === 'Covert');
     } else if (invFilter !== 'all') {
       list = list.filter(i => i.tier === invFilter);
@@ -312,7 +363,7 @@
     if (!list.length) {
       grid.innerHTML = `
         <div class="panel" style="grid-column:1 / -1;text-align:center;color:var(--text-muted);padding:2.2rem;">
-          No skins in this view yet. Click <strong>Unlock &amp; Spin Case</strong> above to start unboxing!
+          No items in this view yet. Click <strong>Open & Spin Sticker Capsule</strong> above to earn & download karrigan stickers!
         </div>
       `;
       return;
@@ -320,17 +371,25 @@
 
     grid.innerHTML = list.map(it => {
       const meta = TIER_META[it.tier] || TIER_META['Mil-Spec'];
+      const badgeText = it.isSticker ? 'STICKER PNG' : `${it.wearShort} · ${it.floatVal.toFixed(3)}`;
+      const actionHtml = it.isSticker
+        ? `<div style="display:flex;gap:0.3rem;">
+             <a href="${it.image}" download="${safeFileName(it.name)}" class="filter-btn active" style="padding:0.22rem 0.5rem;font-size:0.66rem;">⇩ PNG</a>
+             <button class="filter-btn" data-sell-uid="${it.uid}" type="button" style="padding:0.22rem 0.45rem;font-size:0.66rem;">Sell</button>
+           </div>`
+        : `<button class="filter-btn" data-sell-uid="${it.uid}" type="button" style="padding:0.22rem 0.5rem;font-size:0.68rem;">Sell</button>`;
+
       return `
         <article class="skin-card" style="--rarity-color:${meta.color};">
           <div style="display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:0.68rem;">
-            <span style="color:${meta.color};font-weight:700;">${it.wearShort} · ${it.floatVal.toFixed(3)}</span>
+            <span style="color:${meta.color};font-weight:700;">${badgeText}</span>
             <span style="color:var(--accent-gold);font-weight:700;">${fmtUSD(it.price)}</span>
           </div>
           <img src="${it.image}" alt="${it.name}" />
           <div style="font-size:0.82rem;font-weight:600;line-height:1.25;">${it.name}</div>
-          <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:0.35rem;">
-            <span style="font-family:var(--font-mono);font-size:0.66rem;color:var(--text-muted);">${it.caseName}</span>
-            <button class="filter-btn" data-sell-uid="${it.uid}" type="button" style="padding:0.2rem 0.5rem;font-size:0.68rem;">Sell</button>
+          <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:0.35rem;padding-top:0.35rem;">
+            <span style="font-family:var(--font-mono);font-size:0.64rem;color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${it.caseName}</span>
+            ${actionHtml}
           </div>
         </article>
       `;

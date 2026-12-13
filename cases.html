@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CS2 Case Opening Simulator — Counter Strike Ninja (csninja)</title>
-  <meta name="description" content="Open authentic Counter-Strike 2 cases on Counter Strike Ninja (csninja): Fever, Gallery, Kilowatt, Revolution, Dreams &amp; Nightmares, and CS:GO Weapon Case with real odds, floats, and inventory tracking." />
+  <title>karrigan Sticker Capsule & CS2 Case Simulator — CSninja</title>
+  <meta name="description" content="Open the exclusive karrigan Shrine Sticker Capsule and download every sticker PNG you earn, plus 6 authentic Counter-Strike 2 weapon cases on CSninja." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -17,10 +17,10 @@
     <div class="container">
       <div class="section-header" style="margin-bottom:1.35rem;">
         <div>
-          <span class="eyebrow">csninja://cases // cs2 unboxing simulator</span>
-          <h1 class="section-title" style="margin-bottom:0.2rem;">CS2 Case Opening Simulator</h1>
+          <span class="eyebrow">csninja://cases // karrigan sticker crate & cs2 unboxing</span>
+          <h1 class="section-title" style="margin-bottom:0.2rem;">karrigan Shrine Crate & Case Simulator</h1>
           <p class="section-desc">
-            Select a case, spin with official Valve drop odds (79.92% Blue · 15.98% Purple · 3.20% Pink · 0.64% Red · 0.26% Gold &#9733;), roll floats &amp; StatTrak&trade;, and build your persistent inventory stash.
+            Unbox the special <strong>karrigan Shrine Capsule</strong> (15 Major stickers from 2015–2026) and <strong>download the PNG</strong> of any sticker you pull, or spin 6 classic CS2 weapon cases with official Valve drop odds.
           </p>
         </div>
         <div style="display:flex;gap:0.55rem;align-items:center;flex-wrap:wrap;">
@@ -30,14 +30,14 @@
         </div>
       </div>
 
-      <!-- Case Picker -->
+      <!-- Case & Capsule Picker -->
       <div class="case-selector-grid" id="case-selector"></div>
 
       <!-- Telemetry Bar -->
       <div class="stat-strip" style="grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:1.35rem;">
         <div class="stat-box">
           <div class="stat-value" id="sim-opened">0</div>
-          <div class="stat-label">Cases Opened</div>
+          <div class="stat-label">Crates Opened</div>
         </div>
         <div class="stat-box">
           <div class="stat-value" id="sim-spent">$0.00</div>
@@ -53,7 +53,7 @@
         </div>
         <div class="stat-box">
           <div class="stat-value" id="sim-rares">0 / 0</div>
-          <div class="stat-label">Gold &#9733; / Covert</div>
+          <div class="stat-label">Gold ★ / Covert</div>
         </div>
       </div>
 
@@ -61,14 +61,14 @@
       <section class="panel" style="padding:1.4rem;margin-bottom:1.65rem;">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1rem;">
           <div style="display:flex;align-items:center;gap:1rem;">
-            <img id="active-case-img" src="" alt="" style="width:68px;height:52px;object-fit:contain;" />
+            <img id="active-case-img" src="" alt="" style="width:72px;height:56px;object-fit:contain;" />
             <div>
-              <h2 id="active-case-name" style="margin:0;font-size:1.45rem;text-transform:uppercase;">Kilowatt Case</h2>
+              <h2 id="active-case-name" style="margin:0;font-size:1.45rem;text-transform:uppercase;">karrigan Shrine Capsule</h2>
               <div id="active-case-meta" style="font-family:var(--font-mono);font-size:0.75rem;color:var(--text-muted);"></div>
             </div>
           </div>
           <div style="display:flex;gap:0.65rem;flex-wrap:wrap;">
-            <button class="btn btn-primary" id="open-case-btn" type="button">Unlock &amp; Spin Case</button>
+            <button class="btn btn-primary" id="open-case-btn" type="button">Open & Spin Capsule</button>
             <button class="btn btn-secondary" id="open-5-btn" type="button">Quick Open 5x</button>
           </div>
         </div>
@@ -81,10 +81,10 @@
         <div id="unbox-reveal-mount"></div>
       </section>
 
-      <!-- Tabs: Inventory vs Case Contents -->
+      <!-- Tabs: Inventory vs Crate Contents -->
       <div class="filter-bar">
-        <button class="filter-btn active" data-sim-tab="inventory">Your Inventory (<span id="inv-count">0</span>)</button>
-        <button class="filter-btn" data-sim-tab="contents">Case Contents &amp; Odds</button>
+        <button class="filter-btn active" data-sim-tab="inventory">Your Stash (<span id="inv-count">0</span>)</button>
+        <button class="filter-btn" data-sim-tab="contents">Crate Contents & Odds</button>
       </div>
 
       <!-- Inventory Panel -->
@@ -92,7 +92,8 @@
         <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:1rem;">
           <div class="filter-bar" style="margin:0;">
             <button class="filter-btn active" data-inv-filter="all">All</button>
-            <button class="filter-btn" data-inv-filter="high">Gold &#9733; &amp; Red</button>
+            <button class="filter-btn" data-inv-filter="stickers">karrigan Stickers</button>
+            <button class="filter-btn" data-inv-filter="high">Gold ★ & Red</button>
             <button class="filter-btn" data-inv-filter="Classified">Pink</button>
             <button class="filter-btn" data-inv-filter="Restricted">Purple</button>
             <button class="filter-btn" data-inv-filter="Mil-Spec">Blue</button>

@@ -1193,3 +1193,166 @@ h1, h2, h3, h4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* Team History World Map Viewer */
+.team-map-shell {
+  display: grid;
+  grid-template-columns: 1.45fr 0.75fr;
+  gap: 1.35rem;
+  align-items: stretch;
+}
+
+.team-map-canvas {
+  position: relative;
+  background: #070a11;
+  border: 1px solid var(--border-bright);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  min-height: 410px;
+  box-shadow: var(--shadow-card);
+}
+
+.world-map-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.team-pins-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.map-team-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.52rem;
+  border-radius: 999px;
+  background: rgba(11, 15, 24, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: var(--text-primary);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  z-index: 2;
+}
+
+.map-team-pin:hover {
+  transform: translate(-50%, -50%) scale(1.12);
+  border-color: var(--pin-color, var(--accent-gold));
+  z-index: 6;
+}
+
+.map-team-pin.is-visited {
+  border-color: rgba(245, 166, 35, 0.5);
+}
+
+.map-team-pin.is-active {
+  transform: translate(-50%, -50%) scale(1.18);
+  background: #161d2e;
+  border: 2px solid var(--pin-color, var(--accent-gold));
+  box-shadow: 0 0 22px var(--pin-color, rgba(245, 166, 35, 0.7));
+  z-index: 8;
+}
+
+.map-team-pin img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.pin-step {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: var(--accent-gold);
+}
+
+.pin-label {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.team-crest-box {
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 2px solid var(--accent-gold);
+  display: grid;
+  place-items: center;
+  padding: 0.45rem;
+  flex-shrink: 0;
+}
+
+.team-crest-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.team-badge-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 0.65rem;
+}
+
+.team-pill-card {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  transition: all 0.18s ease;
+}
+
+.team-pill-card:hover,
+.team-pill-card.active {
+  border-color: var(--team-color, var(--accent-gold));
+  background: var(--bg-panel-hover);
+  transform: translateY(-2px);
+}
+
+.team-pill-card img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.case-selector-grid {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.case-card-btn.is-shrine-crate {
+  border-color: rgba(245, 166, 35, 0.45);
+  background: linear-gradient(180deg, rgba(245, 166, 35, 0.12), var(--bg-panel));
+}
+
+@media (max-width: 1120px) {
+  .team-map-shell {
+    grid-template-columns: 1fr;
+  }
+  .case-selector-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .case-selector-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pin-label {
+    display: none;
+  }
+}

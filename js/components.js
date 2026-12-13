@@ -4,32 +4,33 @@
     if (!host) return;
 
     const links = [
-      { id: 'home', label: 'HQ', href: 'index.html' },
-      { id: 'maps', label: 'Maps & Callouts', href: 'maps.html' },
-      { id: 'karrigan', label: 'karrigan', href: 'karrigan.html' },
+      { id: 'home', label: 'Shrine HQ', href: 'index.html' },
+      { id: 'karrigan', label: 'karrigan & Team Map', href: 'karrigan.html' },
+      { id: 'cases', label: 'Sticker Crate & Cases', href: 'cases.html' },
       { id: 'game', label: 'Guess the Map', href: 'guess-the-map.html' },
-      { id: 'cases', label: 'Case Simulator', href: 'cases.html' }
+      { id: 'maps', label: 'IGL Map Playbook', href: 'maps.html' }
+    ];
+
+    const quotes = (window.CSNINJA_DATA && window.CSNINJA_DATA.karrigan && window.CSNINJA_DATA.karrigan.quotes) || [
+      '"From Antwerp 2022 to Cologne 2026—never bet against karrigan in front of a roaring arena."'
     ];
 
     host.innerHTML = `
       <header class="site-header" id="site-header">
         <div class="topbar-meta">
           <div class="container topbar-inner">
-            <span class="host-badge"><span class="pulse-dot"></span> NODE: CSNINJA // HOSTED AT CSNINJA</span>
-            <span>CS2 ACTIVE DUTY: MIRAGE · INFERNO · NUKE · ANCIENT · ANUBIS · DUST II · CACHE</span>
+            <span class="host-badge"><span class="pulse-dot"></span> SHRINE NODE: CSNINJA // 2X MAJOR CHAMPION FINN "KARRIGAN" ANDERSEN</span>
+            <span id="topbar-karrigan-quote" style="color:var(--text-secondary);">${quotes[0]}</span>
           </div>
         </div>
         <div class="container nav-inner">
-          <a href="index.html" class="brand-logo" aria-label="Counter Strike Ninja Home">
-            <div class="brand-mark">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" stroke="#f5a623" stroke-width="1.8" fill="rgba(245,166,35,0.2)"/>
-                <circle cx="12" cy="12" r="2.5" fill="#f1f5f9"/>
-              </svg>
+          <a href="index.html" class="brand-logo" aria-label="CSninja karrigan Shrine Home">
+            <div class="brand-mark" style="overflow:hidden;padding:2px;">
+              <img src="assets/images/karrigan.png" alt="karrigan" style="width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:6px;" />
             </div>
             <div class="brand-text">
-              <span class="brand-title">Counter Strike Ninja</span>
-              <span class="brand-sub">csninja // tactical hub</span>
+              <span class="brand-title">CSninja // karrigan</span>
+              <span class="brand-sub">the architect shrine</span>
             </div>
           </a>
 
@@ -40,7 +41,7 @@
           </nav>
 
           <div class="nav-cta-wrap">
-            <a href="cases.html" class="nav-cta">Open Cases</a>
+            <a href="cases.html" class="nav-cta">Sticker Crate</a>
           </div>
 
           <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false">
@@ -51,6 +52,16 @@
         </div>
       </header>
     `;
+
+    // Cycle topbar karrigan quotes every 7 seconds
+    let idx = 0;
+    const tickerEl = document.getElementById('topbar-karrigan-quote');
+    if (tickerEl && quotes.length > 1) {
+      setInterval(() => {
+        idx = (idx + 1) % quotes.length;
+        tickerEl.textContent = quotes[idx];
+      }, 7000);
+    }
 
     const btn = document.getElementById('mobile-menu-btn');
     const header = document.getElementById('site-header');
@@ -69,17 +80,17 @@
       <footer class="site-footer">
         <div class="container footer-grid">
           <div>
-            <strong style="font-family:var(--font-display);letter-spacing:0.06em;color:var(--text-primary);text-transform:uppercase;">Counter Strike Ninja</strong>
+            <strong style="font-family:var(--font-display);letter-spacing:0.06em;color:var(--text-primary);text-transform:uppercase;">CSninja — The Finn "karrigan" Andersen Shrine</strong>
             <div style="font-family:var(--font-mono);font-size:0.76rem;color:var(--text-muted);margin-top:0.25rem;">
-              Hosted at <span style="color:var(--accent-gold);">csninja</span> · Static CS2 hub, karrigan IGL archive, Guess the Map Unlimited &amp; CS2 Case Simulator.
+              Dedicated to <span style="color:var(--accent-gold);">2x Major Champion karrigan</span> · Team History World Map, Downloadable Sticker Crate & Guess the Map.
             </div>
           </div>
           <div class="footer-links">
-            <a href="index.html">csninja://hq</a>
-            <a href="maps.html">csninja://maps</a>
-            <a href="karrigan.html">csninja://karrigan</a>
-            <a href="guess-the-map.html">csninja://guess-unlimited</a>
-            <a href="cases.html">csninja://cases</a>
+            <a href="index.html">csninja://shrine</a>
+            <a href="karrigan.html#team-map">csninja://team-map</a>
+            <a href="cases.html">csninja://sticker-crate</a>
+            <a href="guess-the-map.html">csninja://guess-igl</a>
+            <a href="maps.html">csninja://playbook</a>
           </div>
         </div>
       </footer>

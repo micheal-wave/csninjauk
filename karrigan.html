@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Finn "karrigan" Andersen Tribute — Counter Strike Ninja (csninja)</title>
-  <meta name="description" content="Dedicated page to legendary Counter-Strike In-Game Leader Finn 'karrigan' Andersen on Counter Strike Ninja (csninja): 2x Major Champion, Intel Grand Slam winner, and Team Falcons IGL." />
+  <title>Finn "karrigan" Andersen Shrine & Team History Map — CSninja</title>
+  <meta name="description" content="The complete Finn 'karrigan' Andersen shrine on CSninja: interactive Team History World Map with team logos, Major trophy showcase, autograph vault, photo gallery, and IGL trivia." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -14,21 +14,27 @@
   <div id="site-header-mount"></div>
 
   <main>
-    <!-- Hero Banner -->
+    <!-- Hero Shrine Banner -->
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow">csninja://karrigan // igl hall of fame</span>
+          <span class="eyebrow">csninja://karrigan // supreme igl shrine</span>
           <h1 class="hero-title">Finn <span>"karrigan"</span> Andersen</h1>
           <p class="hero-lead">
-            From Counter-Strike 1.6 prodigy to the architect of the greatest international squads in Counter-Strike history. Over sixteen years at Tier-1, karrigan proved that elite calling outlasts every meta shift.
+            From Counter-Strike 1.6 prodigy to the architect of the greatest international squads in Counter-Strike history. Over sixteen years at Tier-1, karrigan proved that fearless mid-round calling outlasts every meta shift.
           </p>
 
-          <div class="panel" style="padding:1rem 1.2rem;margin-bottom:1.5rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.75rem;font-size:0.88rem;">
+          <div class="panel" style="padding:1rem 1.2rem;margin-bottom:1.25rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.75rem;font-size:0.88rem;">
             <div><span style="color:var(--text-muted);font-family:var(--font-mono);font-size:0.72rem;display:block;">BORN</span><strong id="k-born"></strong></div>
             <div><span style="color:var(--text-muted);font-family:var(--font-mono);font-size:0.72rem;display:block;">NATIONALITY</span><strong id="k-nat"></strong></div>
             <div><span style="color:var(--text-muted);font-family:var(--font-mono);font-size:0.72rem;display:block;">ROLE</span><strong id="k-role"></strong></div>
             <div><span style="color:var(--text-muted);font-family:var(--font-mono);font-size:0.72rem;display:block;">CURRENT TEAM</span><strong id="k-team" style="color:var(--accent-gold);"></strong></div>
+          </div>
+
+          <div style="display:flex;gap:0.65rem;flex-wrap:wrap;margin-bottom:1.35rem;">
+            <a href="#team-map" class="btn btn-primary">Team History Map</a>
+            <a href="cases.html" class="btn btn-crimson">Unbox karrigan Stickers</a>
+            <a href="#photo-shrine" class="btn btn-secondary">Photo Gallery</a>
           </div>
 
           <div class="stat-strip" style="grid-template-columns:repeat(4,minmax(0,1fr));" id="k-stats"></div>
@@ -38,18 +44,49 @@
           <img src="assets/images/karrigan.png" alt="Finn karrigan Andersen player portrait" />
           <div class="hero-hud-overlay">
             <span style="color:#fca5a5;">2x MAJOR CHAMPION</span>
-            <span>ANTWERP '22 &bull; COLOGNE '26</span>
+            <span>ANTWERP '22 • COLOGNE '26</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Major Championships Highlight -->
-    <section class="section">
+    <!-- INTERACTIVE TEAM HISTORY MAP VIEWER -->
+    <section class="section" id="team-map">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="eyebrow">01 // Crown Jewels</span>
+            <span class="eyebrow">01 // Interactive Dynasty Atlas</span>
+            <h2 class="section-title">karrigan Team History Map</h2>
+            <p class="section-desc">
+              Click any team logo pin across the map or use the chapter controls to follow karrigan's 11-team journey from Berlin 2010 to Cologne 2026.
+            </p>
+          </div>
+          <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
+            <button class="btn btn-secondary" id="prev-team-btn" type="button" style="padding:0.5rem 0.9rem;font-size:0.8rem;">← Prev Era</button>
+            <button class="btn btn-primary" id="play-tour-btn" type="button" style="padding:0.5rem 0.95rem;font-size:0.8rem;">Auto-Tour Dynasty ▶</button>
+            <button class="btn btn-secondary" id="next-team-btn" type="button" style="padding:0.5rem 0.9rem;font-size:0.8rem;">Next Era →</button>
+          </div>
+        </div>
+
+        <div class="team-map-shell">
+          <!-- Interactive SVG Map Canvas with Team Logo Pins -->
+          <div class="team-map-canvas" id="team-map-canvas"></div>
+
+          <!-- Active Team Chapter Dossier -->
+          <aside class="panel panel-accent" id="team-map-detail" style="display:flex;flex-direction:column;gap:0.9rem;"></aside>
+        </div>
+
+        <!-- Bottom Team Selector Strip -->
+        <div class="team-badge-strip" id="team-map-strip" style="margin-top:1.1rem;"></div>
+      </div>
+    </section>
+
+    <!-- Major Championships Highlight -->
+    <section class="section" style="padding-top:1rem;">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">02 // Crown Jewels</span>
             <h2 class="section-title">Two Historic Major Triumphs</h2>
             <p class="section-desc">
               Four years apart, across two powerhouse international organizations, karrigan etched his name onto Counter-Strike's biggest stage trophies.
@@ -63,17 +100,23 @@
               <span class="tag tag-gold">Major #1 // May 2022</span>
               <span class="tag">FaZe Clan</span>
             </div>
+            <div class="map-thumb" style="border-radius:var(--radius-sm);margin-bottom:0.9rem;">
+              <img src="assets/images/karrigan/karrigan-antwerp-2022.jpg" alt="karrigan lifting PGL Major Antwerp 2022" style="object-position:center top;" />
+            </div>
             <h3 style="font-size:1.5rem;margin-bottom:0.5rem;">PGL Major Antwerp 2022</h3>
             <p style="color:var(--text-secondary);margin-bottom:0.8rem;">
               After falling agonizingly short in Boston 2018, karrigan returned to FaZe Clan and guided rain, Twistzz, broky, and ropz past Natus Vincere in Antwerp—becoming the <strong>first In-Game Leader ever to win a Counter-Strike Major with an international roster</strong>.
             </p>
-            <div class="tag tag-green">Milestone: HLTV IGL of the Year 2022 &amp; Intel Grand Slam S4</div>
+            <div class="tag tag-green">Milestone: HLTV IGL of the Year 2022 & Intel Grand Slam S4</div>
           </article>
 
           <article class="panel" style="border-top:3px solid var(--accent-crimson);">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.7rem;">
               <span class="tag tag-t">Major #2 // June 2026</span>
               <span class="tag">Team Falcons</span>
+            </div>
+            <div class="map-thumb" style="border-radius:var(--radius-sm);margin-bottom:0.9rem;">
+              <img src="assets/images/karrigan/karrigan-falcons-crest.jpg" alt="karrigan pointing to Team Falcons crest" style="object-position:center top;" />
             </div>
             <h3 style="font-size:1.5rem;margin-bottom:0.5rem;">IEM Cologne Major 2026</h3>
             <p style="color:var(--text-secondary);margin-bottom:0.8rem;">
@@ -85,12 +128,47 @@
       </div>
     </section>
 
+    <!-- Autograph Sticker Vault -->
+    <section class="section" style="padding-top:1rem;" id="sticker-vault">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">03 // 2015 – 2026 Signatures</span>
+            <h2 class="section-title">karrigan Major Autograph Vault</h2>
+            <p class="section-desc">
+              Every karrigan Major sticker in the CSninja archive—or open the <strong>karrigan Shrine Capsule</strong> to earn and download them directly.
+            </p>
+          </div>
+          <a href="cases.html" class="btn btn-primary">Unbox & Download Stickers →</a>
+        </div>
+
+        <div class="skin-grid" id="k-stickers-grid"></div>
+      </div>
+    </section>
+
+    <!-- Photo Shrine Gallery -->
+    <section class="section" style="padding-top:1rem;" id="photo-shrine">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">04 // Visual Shrine</span>
+            <h2 class="section-title">The karrigan Photo Archive</h2>
+            <p class="section-desc">
+              Eleven defining snapshots across Fnatic, TSM, FaZe Clan, and Team Falcons.
+            </p>
+          </div>
+        </div>
+
+        <div class="card-grid-3" id="k-gallery-grid"></div>
+      </div>
+    </section>
+
     <!-- Career Timeline -->
     <section class="section" style="padding-top:1rem;">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="eyebrow">02 // 2010 – 2026</span>
+            <span class="eyebrow">05 // 2010 – 2026</span>
             <h2 class="section-title">Career Timeline</h2>
             <p class="section-desc">
               Every chapter of karrigan's 16-year Tier-1 journey across 1.6, CS:GO, and Counter-Strike 2.
@@ -111,7 +189,7 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="eyebrow">03 // Playbook DNA</span>
+            <span class="eyebrow">06 // Playbook DNA</span>
             <h2 class="section-title">What Makes karrigan's Calling Different</h2>
           </div>
         </div>
@@ -125,11 +203,11 @@
         <div class="inspector-shell">
           <div class="section-header" style="margin-bottom:1.25rem;">
             <div>
-              <span class="eyebrow">04 // Trivia Check</span>
+              <span class="eyebrow">07 // Shrine Trial</span>
               <h2 class="section-title" style="margin-bottom:0.2rem;">Test Your karrigan Lore</h2>
-              <p class="section-desc">Three quick tactical history questions on the Captain.</p>
+              <p class="section-desc">Six tactical history questions on the Captain.</p>
             </div>
-            <div class="tag tag-gold" id="quiz-score-badge">SCORE: 0 / 3</div>
+            <div class="tag tag-gold" id="quiz-score-badge">SCORE: 0 / 6</div>
           </div>
           <div class="card-grid-3" id="k-quiz"></div>
         </div>
@@ -158,6 +236,236 @@
       </div>
     `).join('');
 
+    // --- INTERACTIVE TEAM HISTORY MAP VIEWER ---
+    const stops = k.teamHistoryMap;
+    const urlParams = new URLSearchParams(window.location.search);
+    let activeStepIdx = Math.max(0, stops.findIndex(s => s.id === urlParams.get('team')));
+    if (urlParams.get('team') === null) activeStepIdx = stops.length - 1; // Default to current Team Falcons or let user browse
+    let tourTimer = null;
+
+    function renderTeamMap() {
+      const activeStop = stops[activeStepIdx];
+      const canvasEl = document.getElementById('team-map-canvas');
+
+      // Build flight route polyline through all 11 stops
+      const routePoints = stops.map(s => `${s.x},${s.y}`).join(' ');
+      const traveledPoints = stops.slice(0, activeStepIdx + 1).map(s => `${s.x},${s.y}`).join(' ');
+
+      const pinsHtml = stops.map((s, idx) => {
+        const isActive = idx === activeStepIdx;
+        const isVisited = idx <= activeStepIdx;
+        const leftPct = (s.x / 1000) * 100;
+        const topPct = (s.y / 500) * 100;
+        return `
+          <button
+            type="button"
+            class="map-team-pin ${isActive ? 'is-active' : ''} ${isVisited ? 'is-visited' : ''}"
+            data-stop-idx="${idx}"
+            style="left:${leftPct}%;top:${topPct}%;--pin-color:${s.color};"
+            title="#${s.step} ${s.team} (${s.years})"
+          >
+            <span class="pin-step">${s.step}</span>
+            <img src="${s.logo}" alt="${s.team}" />
+            <span class="pin-label">${s.short}</span>
+          </button>
+        `;
+      }).join('');
+
+      canvasEl.innerHTML = `
+        <svg class="world-map-svg" viewBox="0 0 1000 500" aria-label="karrigan Career World Map">
+          <defs>
+            <pattern id="k-map-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+            </pattern>
+            <radialGradient id="k-map-glow" cx="52%" cy="45%" r="55%">
+              <stop offset="0%" stop-color="rgba(245,166,35,0.14)"/>
+              <stop offset="100%" stop-color="rgba(8,10,15,0)"/>
+            </radialGradient>
+          </defs>
+          <rect width="1000" height="500" fill="#070a11"/>
+          <rect width="1000" height="500" fill="url(#k-map-grid)"/>
+          <rect width="1000" height="500" fill="url(#k-map-glow)"/>
+
+          <!-- Stylized Continents (North America, South America, Europe, Africa, Asia, Oceania) -->
+          <g fill="rgba(148,163,184,0.10)" stroke="rgba(148,163,184,0.25)" stroke-width="1.2">
+            <!-- North America -->
+            <path d="M75,115 L185,95 L275,115 L315,175 L275,245 L220,285 L185,325 L145,295 L105,235 L70,175 Z"/>
+            <!-- Greenland -->
+            <path d="M320,55 L385,48 L405,92 L355,115 L322,95 Z"/>
+            <!-- South America -->
+            <path d="M235,335 L305,345 L345,405 L305,475 L260,485 L235,415 Z"/>
+            <!-- Europe -->
+            <path d="M415,125 L495,95 L585,95 L635,135 L645,215 L595,265 L525,275 L465,265 L418,225 Z"/>
+            <!-- Africa -->
+            <path d="M445,285 L545,282 L615,325 L605,425 L545,472 L485,445 L455,365 Z"/>
+            <!-- Middle East & Asia -->
+            <path d="M635,120 L820,105 L935,155 L925,265 L855,345 L775,385 L715,355 L655,325 L625,255 Z"/>
+            <!-- Australia / Oceania -->
+            <path d="M815,395 L915,392 L935,455 L845,468 L810,435 Z"/>
+          </g>
+
+          <!-- Full Career Trajectory Dashed Line -->
+          <polyline points="${routePoints}" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="2" stroke-dasharray="6 6" />
+          <!-- Traveled Trajectory Highlight -->
+          <polyline points="${traveledPoints}" fill="none" stroke="#f5a623" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+
+          <!-- HUD Coordinates -->
+          <text x="24" y="30" fill="#f5a623" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">
+            KARRIGAN DYNASTY RADAR // CHAPTER ${activeStop.step} OF ${stops.length}
+          </text>
+          <text x="24" y="480" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="11">
+            CLICK ANY TEAM CREST PIN TO INSPECT ROSTER, ERA PHOTO & TROPHIES
+          </text>
+        </svg>
+        <div class="team-pins-layer">${pinsHtml}</div>
+      `;
+
+      // Bind pin clicks
+      canvasEl.querySelectorAll('[data-stop-idx]').forEach(pin => {
+        pin.addEventListener('click', () => {
+          stopAutoTour();
+          activeStepIdx = Number(pin.dataset.stopIdx);
+          renderTeamMap();
+        });
+      });
+
+      // Render Dossier Sidebar
+      const detailEl = document.getElementById('team-map-detail');
+      detailEl.innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;">
+          <span class="tag tag-gold">CHAPTER 0${activeStop.step} // ${activeStop.years}</span>
+          <span class="tag">${activeStop.location}</span>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:0.9rem;">
+          <div class="team-crest-box" style="border-color:${activeStop.color};">
+            <img src="${activeStop.logo}" alt="${activeStop.team} crest" />
+          </div>
+          <div>
+            <h3 style="margin:0;font-size:1.35rem;text-transform:uppercase;line-height:1.15;">${activeStop.team}</h3>
+            <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--accent-gold);margin-top:0.2rem;">${activeStop.trophies}</div>
+          </div>
+        </div>
+
+        <div class="map-thumb" style="aspect-ratio:16/10;border-radius:var(--radius-sm);border:1px solid var(--border-subtle);">
+          <img src="${activeStop.photo}" alt="${activeStop.team} karrigan era" style="object-position:center top;" />
+        </div>
+
+        <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;">${activeStop.summary}</p>
+
+        <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border-subtle);border-radius:6px;padding:0.65rem 0.8rem;">
+          <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--text-muted);margin-bottom:0.2rem;">KEY LINEUP</div>
+          <div style="font-size:0.84rem;font-weight:600;color:var(--text-primary);">${activeStop.roster}</div>
+        </div>
+
+        ${activeStop.sticker ? `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;background:rgba(245,166,35,0.08);border:1px solid rgba(245,166,35,0.3);border-radius:8px;padding:0.55rem 0.8rem;">
+            <div style="display:flex;align-items:center;gap:0.65rem;">
+              <img src="${activeStop.sticker}" alt="Era sticker" style="width:44px;height:44px;object-fit:contain;" />
+              <div>
+                <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--accent-gold);">ERA AUTOGRAPH STICKER</div>
+                <div style="font-size:0.8rem;font-weight:600;">Available in Shrine Crate</div>
+              </div>
+            </div>
+            <a href="cases.html" class="btn btn-primary" style="padding:0.4rem 0.75rem;font-size:0.74rem;">Unbox</a>
+          </div>
+        ` : ''}
+      `;
+
+      // Render bottom strip
+      const stripEl = document.getElementById('team-map-strip');
+      stripEl.innerHTML = stops.map((s, idx) => `
+        <button
+          type="button"
+          class="team-pill-card ${idx === activeStepIdx ? 'active' : ''}"
+          data-strip-idx="${idx}"
+          style="--team-color:${s.color};"
+        >
+          <img src="${s.logo}" alt="${s.team}" />
+          <div style="text-align:left;">
+            <div style="font-family:var(--font-display);font-weight:700;font-size:0.85rem;text-transform:uppercase;">${s.short}</div>
+            <div style="font-family:var(--font-mono);font-size:0.66rem;color:var(--text-muted);">${s.years}</div>
+          </div>
+        </button>
+      `).join('');
+
+      stripEl.querySelectorAll('[data-strip-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          stopAutoTour();
+          activeStepIdx = Number(btn.dataset.stripIdx);
+          renderTeamMap();
+        });
+      });
+    }
+
+    function stopAutoTour() {
+      if (tourTimer) {
+        clearInterval(tourTimer);
+        tourTimer = null;
+        document.getElementById('play-tour-btn').textContent = 'Auto-Tour Dynasty \u25B6';
+      }
+    }
+
+    document.getElementById('prev-team-btn').addEventListener('click', () => {
+      stopAutoTour();
+      activeStepIdx = (activeStepIdx - 1 + stops.length) % stops.length;
+      renderTeamMap();
+    });
+
+    document.getElementById('next-team-btn').addEventListener('click', () => {
+      stopAutoTour();
+      activeStepIdx = (activeStepIdx + 1) % stops.length;
+      renderTeamMap();
+    });
+
+    document.getElementById('play-tour-btn').addEventListener('click', (e) => {
+      if (tourTimer) {
+        stopAutoTour();
+        return;
+      }
+      e.currentTarget.textContent = 'Pause Tour \u23F8';
+      tourTimer = setInterval(() => {
+        activeStepIdx = (activeStepIdx + 1) % stops.length;
+        renderTeamMap();
+      }, 2800);
+    });
+
+    renderTeamMap();
+
+    // --- AUTOGRAPH STICKER VAULT ---
+    const tierColors = {
+      'Mil-Spec': '#4b69ff',
+      'Restricted': '#8847ff',
+      'Classified': '#d32ce6',
+      'Covert': '#eb4b4b',
+      'Rare Special': '#ffd700'
+    };
+    document.getElementById('k-stickers-grid').innerHTML = k.autographs.map(st => `
+      <article class="skin-card" style="--rarity-color:${tierColors[st.tier] || '#f5a623'};">
+        <div style="display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:0.66rem;">
+          <span style="color:${tierColors[st.tier] || '#f5a623'};font-weight:700;">${st.tier}</span>
+          <span style="color:var(--text-muted);">${st.team}</span>
+        </div>
+        <img src="${st.image}" alt="${st.name}" />
+        <div style="font-size:0.82rem;font-weight:600;line-height:1.25;">${st.name}</div>
+      </article>
+    `).join('');
+
+    // --- 11-PHOTO GALLERY ---
+    document.getElementById('k-gallery-grid').innerHTML = k.gallery.map(item => `
+      <article class="map-card">
+        <div class="map-thumb" style="aspect-ratio:4/3;">
+          <img src="${item.src}" alt="${item.title}" style="object-position:center top;" />
+          <span class="tag tag-gold map-thumb-badge">${item.era}</span>
+        </div>
+        <div class="map-card-body">
+          <h3 style="font-size:1.1rem;margin:0;text-transform:uppercase;">${item.title}</h3>
+          <p style="margin:0;color:var(--text-secondary);font-size:0.86rem;">${item.caption}</p>
+        </div>
+      </article>
+    `).join('');
+
+    // --- TIMELINE ---
     const timelineEl = document.getElementById('k-timeline');
     function renderTimeline(filter) {
       const items = filter === 'majors'
@@ -187,6 +495,7 @@
       });
     });
 
+    // --- TRAITS ---
     document.getElementById('k-traits').innerHTML = k.traits.map(tr => `
       <article class="panel panel-accent">
         <span class="tag tag-ct" style="margin-bottom:0.6rem;">${tr.tag}</span>
@@ -195,6 +504,7 @@
       </article>
     `).join('');
 
+    // --- 6-QUESTION QUIZ ---
     const quizEl = document.getElementById('k-quiz');
     const answered = {};
     function updateQuizScore() {

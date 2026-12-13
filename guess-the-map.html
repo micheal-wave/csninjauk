@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Guess the Map Unlimited — Counter Strike Ninja (csninja)</title>
-  <meta name="description" content="Play Guess the Map Unlimited on Counter Strike Ninja (csninja): identify Counter-Strike maps from zoomed scenes, rotated radar slices, and callout intel in endless streak mode." />
+  <title>Guess the Map: karrigan IGL Trainer — CSninja</title>
+  <meta name="description" content="Play Guess the Map Unlimited on CSninja: identify Counter-Strike maps from zoomed scenes, rotated radar slices, and karrigan's signature mid-round strat calls." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -17,10 +17,10 @@
     <div class="container">
       <div class="section-header" style="margin-bottom:1.4rem;">
         <div>
-          <span class="eyebrow">csninja://guess-unlimited // endless mode</span>
-          <h1 class="section-title" style="margin-bottom:0.2rem;">Guess the Map Unlimited</h1>
+          <span class="eyebrow">csninja://guess-igl // karrigan strat trainer</span>
+          <h1 class="section-title" style="margin-bottom:0.2rem;">Guess the Map: karrigan Edition</h1>
           <p class="section-desc">
-            Infinite Counter-Strike map recognition across 12 real CS2 maps. Pick a mode &amp; difficulty, build your streak, and use keys <code>1–9, 0, Q, W</code> or click to lock in your call.
+            Read the server like Finn "karrigan" Andersen across 12 CS2 maps. Climb from <strong>Academy Trial</strong> to <strong>Cologne 2026 GOAT IGL</strong> using keys <code>1–9, 0, Q, W</code> or click to lock in your call.
           </p>
         </div>
         <div style="display:flex;gap:0.6rem;align-items:center;flex-wrap:wrap;">
@@ -36,13 +36,13 @@
           <button class="filter-btn active" data-mode="mix">Unlimited Mix</button>
           <button class="filter-btn" data-mode="scene">Scene Recon</button>
           <button class="filter-btn" data-mode="radar">Radar Slice</button>
-          <button class="filter-btn" data-mode="intel">Callout Intel</button>
+          <button class="filter-btn" data-mode="intel">karrigan Strat Intel</button>
         </div>
         <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
           <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-muted);margin-right:0.25rem;">DIFFICULTY:</span>
-          <button class="filter-btn active" data-diff="silver">Silver (Relaxed)</button>
-          <button class="filter-btn" data-diff="lvl10">Level 10 (15s)</button>
-          <button class="filter-btn" data-diff="ninja">Global Ninja (10s)</button>
+          <button class="filter-btn active" data-diff="silver">Academy (Relaxed)</button>
+          <button class="filter-btn" data-diff="lvl10">Major Playoff (15s)</button>
+          <button class="filter-btn" data-diff="ninja">karrigan 200 IQ (10s)</button>
         </div>
       </div>
 
@@ -53,38 +53,47 @@
           <div class="viewport-frame">
             <div class="viewport-hud">
               <span class="hud-pill" id="hud-round">ROUND #1 // MIX</span>
-              <span class="hud-pill" id="hud-timer">TIMER: &infin;</span>
+              <span class="hud-pill" id="hud-timer">TIMER: ∞</span>
             </div>
             <div class="viewport-stage" id="viewport-stage"></div>
           </div>
 
           <!-- Hint Strip -->
           <div id="hint-banner" class="panel" style="margin-top:0.85rem;padding:0.75rem 1rem;display:none;border-color:rgba(245,166,35,0.38);">
-            <span style="font-family:var(--font-mono);font-size:0.76rem;color:var(--accent-gold);">INTEL HINT: </span>
+            <span style="font-family:var(--font-mono);font-size:0.76rem;color:var(--accent-gold);">KARRIGAN COMMS HINT: </span>
             <span id="hint-text" style="font-size:0.9rem;color:var(--text-primary);"></span>
           </div>
 
           <!-- Action Lifelines -->
           <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;margin-top:0.9rem;">
             <div style="display:flex;gap:0.55rem;flex-wrap:wrap;">
-              <button class="btn btn-secondary" id="btn-hint" type="button" style="padding:0.5rem 0.9rem;font-size:0.8rem;">Reveal Clue (-30% pts)</button>
+              <button class="btn btn-secondary" id="btn-hint" type="button" style="padding:0.5rem 0.9rem;font-size:0.8rem;">Ask karrigan (-30% pts)</button>
               <button class="btn btn-secondary" id="btn-widen" type="button" style="padding:0.5rem 0.9rem;font-size:0.8rem;">Widen Camera</button>
-              <button class="btn btn-secondary" id="btn-fifty" type="button" style="padding:0.5rem 0.9rem;font-size:0.8rem;">50/50 Filter</button>
+              <button class="btn btn-secondary" id="btn-fifty" type="button" style="padding:0.5rem 0.9rem;font-size:0.8rem;">50/50 Veto</button>
             </div>
-            <button class="btn btn-primary" id="btn-next" type="button" style="display:none;padding:0.55rem 1.15rem;font-size:0.85rem;">Next Round (Space) &rarr;</button>
+            <button class="btn btn-primary" id="btn-next" type="button" style="display:none;padding:0.55rem 1.15rem;font-size:0.85rem;">Next Round (Space) →</button>
           </div>
 
           <!-- Feedback Banner -->
           <div id="feedback-banner" class="feedback-banner" style="display:none;"></div>
 
-          <!-- 10 Map Answer Buttons -->
+          <!-- 12 Map Answer Buttons -->
           <div class="guess-options" id="guess-options"></div>
         </div>
 
         <!-- Telemetry Sidebar -->
         <aside style="display:grid;gap:1rem;">
-          <div class="panel panel-accent">
-            <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--accent-gold);margin-bottom:0.75rem;">NINJA TELEMETRY</div>
+          <!-- Current IGL Rank Card -->
+          <div class="panel panel-accent" style="display:flex;align-items:center;gap:0.85rem;padding:1rem 1.15rem;">
+            <img src="assets/images/karrigan/karrigan-falcons-headshot.jpg" alt="karrigan" style="width:52px;height:52px;border-radius:8px;object-fit:cover;object-position:center top;border:1px solid var(--accent-gold);" />
+            <div>
+              <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--accent-gold);" id="igl-rank-badge">TIER 1 // IGL RANK</div>
+              <div style="font-family:var(--font-display);font-size:1.15rem;font-weight:700;text-transform:uppercase;" id="igl-rank-title">Academy Trial</div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--accent-gold);margin-bottom:0.75rem;">IGL TELEMETRY</div>
             <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.75rem;">
               <div class="stat-box">
                 <div class="stat-value" id="stat-streak">0</div>
@@ -111,18 +120,18 @@
 
           <div class="panel">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.65rem;">
-              <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-muted);">RECENT ROUNDS</span>
+              <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-muted);">RECENT CALLS</span>
               <span class="tag">ENDLESS</span>
             </div>
             <div id="round-history" style="display:grid;gap:0.45rem;font-family:var(--font-mono);font-size:0.76rem;color:var(--text-secondary);">
-              <div style="color:var(--text-muted);">Lock in your first guess to log telemetry.</div>
+              <div style="color:var(--text-muted);">Lock in your first map call to log telemetry.</div>
             </div>
           </div>
 
           <div class="panel">
             <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--accent-ct);margin-bottom:0.45rem;">CONTROLS</div>
             <p style="margin:0;font-size:0.84rem;color:var(--text-secondary);">
-              Press keys <span class="kbd">1</span>–<span class="kbd">9</span>, <span class="kbd">0</span>, <span class="kbd">Q</span>, <span class="kbd">W</span> to answer instantly across all 12 maps. Press <span class="kbd">Space</span> or <span class="kbd">Enter</span> after a round for the next challenge.
+              Press keys <span class="kbd">1</span>–<span class="kbd">9</span>, <span class="kbd">0</span>, <span class="kbd">Q</span>, <span class="kbd">W</span> to lock in instantly across all 12 maps. Press <span class="kbd">Space</span> or <span class="kbd">Enter</span> for the next round.
             </p>
           </div>
         </aside>

@@ -1,5 +1,123 @@
 window.CSNINJA_CASES = [
   {
+    "id": "karrigan-shrine",
+    "name": "karrigan Shrine Capsule",
+    "releaseDate": "2026-06-21",
+    "image": "assets/images/cases/antwerp-2022-champions-capsule.png",
+    "casePrice": 0.99,
+    "keyPrice": 0,
+    "isCapsule": true,
+    "items": [
+      {
+        "id": "k-antwerp-paper",
+        "name": "Sticker | karrigan | Antwerp 2022",
+        "tier": "Mil-Spec",
+        "image": "assets/images/karrigan/stickers/antwerp-2022-paper.png",
+        "basePrice": 0.75
+      },
+      {
+        "id": "k-singapore-paper",
+        "name": "Sticker | karrigan | Singapore 2026",
+        "tier": "Mil-Spec",
+        "image": "assets/images/karrigan/stickers/singapore-2026-paper.png",
+        "basePrice": 1.05
+      },
+      {
+        "id": "k-antwerp-holo",
+        "name": "Sticker | karrigan (Holo) | Antwerp 2022",
+        "tier": "Restricted",
+        "image": "assets/images/karrigan/stickers/antwerp-2022-holo.png",
+        "basePrice": 6.4
+      },
+      {
+        "id": "k-singapore-holo",
+        "name": "Sticker | karrigan (Holo) | Singapore 2026",
+        "tier": "Restricted",
+        "image": "assets/images/karrigan/stickers/singapore-2026-holo.png",
+        "basePrice": 7.9
+      },
+      {
+        "id": "k-berlin-gold",
+        "name": "Sticker | karrigan (Gold) | Berlin 2019",
+        "tier": "Classified",
+        "image": "assets/images/karrigan/stickers/berlin-2019-gold.png",
+        "basePrice": 28.0
+      },
+      {
+        "id": "k-cph-gold",
+        "name": "Sticker | karrigan (Gold) | Copenhagen 2024",
+        "tier": "Classified",
+        "image": "assets/images/karrigan/stickers/copenhagen-2024-gold.png",
+        "basePrice": 24.5
+      },
+      {
+        "id": "k-shanghai-gold",
+        "name": "Sticker | karrigan (Gold) | Shanghai 2024",
+        "tier": "Classified",
+        "image": "assets/images/karrigan/stickers/shanghai-2024-gold.png",
+        "basePrice": 26.0
+      },
+      {
+        "id": "k-austin-gold",
+        "name": "Sticker | karrigan (Gold) | Austin 2025",
+        "tier": "Classified",
+        "image": "assets/images/karrigan/stickers/austin-2025-gold.png",
+        "basePrice": 29.5
+      },
+      {
+        "id": "k-budapest-gold",
+        "name": "Sticker | karrigan (Gold) | Budapest 2025",
+        "tier": "Classified",
+        "image": "assets/images/karrigan/stickers/budapest-2025-gold.png",
+        "basePrice": 33.0
+      },
+      {
+        "id": "k-cologne-gold",
+        "name": "Sticker | karrigan (Gold) | Cologne 2015",
+        "tier": "Covert",
+        "image": "assets/images/karrigan/stickers/cologne-2015-gold.png",
+        "basePrice": 145.0
+      },
+      {
+        "id": "k-columbus-gold",
+        "name": "Sticker | karrigan (Gold) | MLG Columbus 2016",
+        "tier": "Covert",
+        "image": "assets/images/karrigan/stickers/columbus-2016-gold.png",
+        "basePrice": 135.0
+      },
+      {
+        "id": "k-krakow-gold",
+        "name": "Sticker | karrigan (Gold) | Krakow 2017",
+        "tier": "Covert",
+        "image": "assets/images/karrigan/stickers/krakow-2017-gold.png",
+        "basePrice": 175.0
+      },
+      {
+        "id": "k-boston-gold",
+        "name": "Sticker | karrigan (Gold) | Boston 2018",
+        "tier": "Covert",
+        "image": "assets/images/karrigan/stickers/boston-2018-gold.png",
+        "basePrice": 165.0
+      }
+    ],
+    "rareItems": [
+      {
+        "id": "k-antwerp-champ-gold",
+        "name": "★ Sticker | karrigan (Champion Gold) | Antwerp 2022",
+        "tier": "Rare Special",
+        "image": "assets/images/karrigan/stickers/antwerp-2022-champion-gold.png",
+        "basePrice": 460.0
+      },
+      {
+        "id": "k-singapore-gold-rare",
+        "name": "★ Sticker | karrigan (Falcons Gold) | Singapore 2026",
+        "tier": "Rare Special",
+        "image": "assets/images/karrigan/stickers/singapore-2026-gold.png",
+        "basePrice": 520.0
+      }
+    ]
+  },
+  {
     "id": "crate-7007",
     "name": "Fever Case",
     "releaseDate": "2025-02-04",

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Counter Strike Ninja (csninja) — CS2 Maps, karrigan, Guess the Map &amp; Case Simulator</title>
-  <meta name="description" content="Counter Strike Ninja (csninja): Explore CS2 Active Duty & Reserve maps, callouts, a dedicated Finn 'karrigan' Andersen IGL tribute, Guess the Map Unlimited, and a CS2 Case Opening Simulator." />
+  <title>CSninja — The Official Finn "karrigan" Andersen Shrine & CS2 Hub</title>
+  <meta name="description" content="CSninja: The 100% Finn 'karrigan' Andersen Counter-Strike Shrine. Explore his Team History Map, open the karrigan Sticker Capsule & download your pulls, play Guess the Map, and study his IGL playbook." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -14,139 +14,149 @@
   <div id="site-header-mount"></div>
 
   <main>
-    <!-- Hero -->
+    <!-- Hero Shrine Banner -->
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow">csninja // tactical counter-strike 2 command</span>
-          <h1 class="hero-title">Master Every <span>Angle</span>. Defuse in the <span>Shadows</span>.</h1>
+          <span class="eyebrow">csninja://shrine // 2x major champion igl</span>
+          <h1 class="hero-title">Bow Before <span>karrigan</span>. Master the <span>Server</span>.</h1>
           <p class="hero-lead">
-            Welcome to <strong>Counter Strike Ninja</strong> — hosted at <code>csninja</code>. Dive into CS2 maps &amp; callouts, celebrate two-time Major champion <strong>Finn "karrigan" Andersen</strong>, test your map IQ in <strong>Guess the Map Unlimited</strong>, and unbox skins in the <strong>CS2 Case Simulator</strong>.
+            Welcome to <strong>CSninja</strong> — the digital shrine dedicated to Counter-Strike's greatest In-Game Leader, <strong>Finn "karrigan" Andersen</strong>. Trace his 16-year global dynasty on our <strong>Team History Map</strong>, unbox & download real Major autographs in the <strong>karrigan Sticker Capsule</strong>, and test your IGL brain in <strong>Guess the Map</strong>.
           </p>
           <div class="hero-actions">
-            <a href="guess-the-map.html" class="btn btn-primary">Play Guess the Map Unlimited</a>
-            <a href="cases.html" class="btn btn-secondary">CS2 Case Simulator</a>
-            <a href="maps.html" class="btn btn-secondary">Explore Maps</a>
-            <a href="karrigan.html" class="btn btn-crimson">karrigan Tribute</a>
+            <a href="karrigan.html#team-map" class="btn btn-primary">Explore Team History Map</a>
+            <a href="cases.html" class="btn btn-crimson">Open karrigan Sticker Crate</a>
+            <a href="guess-the-map.html" class="btn btn-secondary">Guess the Map (IGL Mode)</a>
+            <a href="maps.html" class="btn btn-secondary">karrigan Map Playbook</a>
           </div>
           <div class="stat-strip">
             <div class="stat-box">
-              <div class="stat-value">12 Maps</div>
-              <div class="stat-label">CS2 Screenshots &amp; Radars</div>
+              <div class="stat-value">2x Majors</div>
+              <div class="stat-label">Antwerp '22 & Cologne '26</div>
             </div>
             <div class="stat-box">
-              <div class="stat-value">6 Cases</div>
-              <div class="stat-label">Real CS2 Case Simulator</div>
+              <div class="stat-value">11 Teams</div>
+              <div class="stat-label">Interactive Career Map</div>
             </div>
             <div class="stat-box">
-              <div class="stat-value">&infin; Rounds</div>
-              <div class="stat-label">Guess the Map Streak</div>
+              <div class="stat-value">15 Stickers</div>
+              <div class="stat-label">Unbox & Download PNGs</div>
             </div>
           </div>
         </div>
 
-        <div class="hero-visual">
-          <img src="assets/images/hero-csninja.svg" alt="Counter Strike Ninja stealth operator tactical illustration" />
+        <div class="hero-visual karrigan-portrait-frame" style="border-color:rgba(245,166,35,0.5);">
+          <img src="assets/images/karrigan.png" alt="Finn karrigan Andersen IGL Shrine Portrait" />
           <div class="hero-hud-overlay">
-            <span style="color:var(--accent-gold);">HOST // CSNINJA</span>
-            <span>STATUS: BOMB DEFUSED (0.04s)</span>
+            <span style="color:var(--accent-gold);">SHRINE // THE ARCHITECT</span>
+            <span>ANTWERP '22 • COLOGNE '26</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- About Counter-Strike Section -->
-    <section class="section">
+    <!-- Interactive Quote Altar & Era Snapshot -->
+    <section class="section" style="padding-bottom:1.5rem;">
+      <div class="container">
+        <div class="panel panel-accent" style="display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;background:linear-gradient(135deg, rgba(245,166,35,0.08), var(--bg-panel));">
+          <div style="flex:1;min-width:260px;">
+            <span class="tag tag-gold" style="margin-bottom:0.55rem;">WORDS OF THE CAPTAIN // LIVE CALLOUT</span>
+            <blockquote id="shrine-quote-text" style="margin:0.2rem 0 0;font-family:var(--font-display);font-size:1.35rem;font-weight:600;color:var(--text-primary);line-height:1.35;"></blockquote>
+          </div>
+          <div style="display:flex;gap:0.65rem;flex-wrap:wrap;">
+            <button class="btn btn-secondary" id="next-quote-btn" type="button">New karrigan Quote ↻</button>
+            <a href="karrigan.html" class="btn btn-primary">Enter Full Shrine →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team History Map Teaser Strip -->
+    <section class="section" style="padding-top:1.5rem;">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="eyebrow">01 // Tactical Primer</span>
-            <h2 class="section-title">What Makes Counter-Strike Timeless</h2>
+            <span class="eyebrow">01 // 2010 – 2026 Dynasty</span>
+            <h2 class="section-title">11 Chapters. 2 Major Trophies. One IGL.</h2>
             <p class="section-desc">
-              For over two decades—from 1.6 through CS:GO and Counter-Strike 2—the 5v5 bomb defusal formula has stayed pure: economy discipline, crisp movement, dynamic utility, and fearless mid-round calling.
+              Click any organization badge below to jump straight into that chapter on the interactive <strong>karrigan Team History Map</strong>.
             </p>
           </div>
+          <a href="karrigan.html#team-map" class="btn btn-primary">Launch World Team Map →</a>
         </div>
 
-        <div class="card-grid-4" id="cs-essentials-grid"></div>
+        <div class="team-badge-strip" id="home-team-strip"></div>
       </div>
     </section>
 
-    <!-- Featured Maps Preview -->
+    <!-- Featured karrigan Shrine Capsule & Guess the Map -->
+    <section class="section" style="padding-top:0.5rem;">
+      <div class="container card-grid-2">
+        <div class="panel" style="border-top:3px solid var(--accent-crimson);display:flex;flex-direction:column;justify-content:space-between;gap:1.25rem;padding:2rem;background:radial-gradient(circle at 90% 15%, rgba(239,68,68,0.12), var(--bg-panel) 60%);">
+          <div style="display:flex;gap:1.25rem;align-items:center;flex-wrap:wrap;">
+            <img src="assets/images/cases/antwerp-2022-champions-capsule.png" alt="karrigan Shrine Sticker Capsule" style="width:96px;height:96px;object-fit:contain;filter:drop-shadow(0 8px 18px rgba(245,166,35,0.35));" />
+            <div style="flex:1;min-width:210px;">
+              <span class="eyebrow">02 // Exclusive Crate</span>
+              <h2 class="section-title" style="margin-bottom:0.35rem;font-size:1.65rem;">karrigan Sticker Capsule</h2>
+              <p class="section-desc" style="font-size:0.92rem;">
+                Spin for 15 authentic karrigan Major autographs from <strong>Cologne 2015</strong> to <strong>Singapore 2026</strong>—and <strong>download the PNG</strong> of every sticker you pull!
+              </p>
+            </div>
+          </div>
+          <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+            <a href="cases.html" class="btn btn-primary">Open Sticker Crate →</a>
+            <a href="cases.html?case=crate-7007" class="btn btn-secondary">Weapon Cases</a>
+          </div>
+        </div>
+
+        <div class="panel panel-accent" style="display:flex;flex-direction:column;justify-content:space-between;gap:1.25rem;padding:2rem;">
+          <div>
+            <span class="eyebrow">03 // IGL Strat Trainer</span>
+            <h2 class="section-title" style="margin-bottom:0.35rem;font-size:1.65rem;">Guess the Map: karrigan Edition</h2>
+            <p class="section-desc" style="font-size:0.92rem;">
+              Climb from <em>Academy Trial</em> to <em>Cologne 2026 GOAT IGL</em> across infinite zoomed scenes, rotated radars, and karrigan's signature mid-round strat calls.
+            </p>
+          </div>
+          <div>
+            <a href="guess-the-map.html" class="btn btn-secondary" style="border-color:rgba(245,166,35,0.45);color:var(--accent-gold-bright);">Start IGL Recon →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- karrigan Photo Shrine Preview -->
     <section class="section" style="padding-top:1rem;">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="eyebrow">02 // Map Pool Recon</span>
-            <h2 class="section-title">Active Duty &amp; Classic Arenas</h2>
+            <span class="eyebrow">04 // Trophy Room & Archive</span>
+            <h2 class="section-title">Iconic karrigan Moments</h2>
             <p class="section-desc">
-              Inspect callouts, CT/T win splits, smoke setups, and interactive SVG radar schematics across 12 CS2 maps.
+              From early Fnatic and TSM days to hoisting Antwerp 2022 and pointing to the Team Falcons crest in 2026.
             </p>
           </div>
-          <a href="maps.html" class="btn btn-secondary">Open Full Map Atlas &rarr;</a>
+          <a href="karrigan.html#photo-shrine" class="btn btn-secondary">View All 11 Archive Photos →</a>
+        </div>
+
+        <div class="card-grid-4" id="home-gallery-preview"></div>
+      </div>
+    </section>
+
+    <!-- karrigan's Map Playbook Preview -->
+    <section class="section" style="padding-top:1rem;">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">05 // Tactical Atlas</span>
+            <h2 class="section-title">karrigan's Battlegrounds</h2>
+            <p class="section-desc">
+              Inspect callouts, radar schematics, and karrigan's personal mid-round calling notes across 12 CS2 maps.
+            </p>
+          </div>
+          <a href="maps.html" class="btn btn-secondary">Open Full Map Playbook →</a>
         </div>
 
         <div class="card-grid-3" id="home-maps-preview"></div>
-      </div>
-    </section>
-
-    <!-- karrigan Spotlight -->
-    <section class="section" style="padding-top:1rem;">
-      <div class="container">
-        <div class="inspector-shell" style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:2rem;align-items:center;">
-          <div>
-            <span class="eyebrow">03 // IGL Hall of Fame</span>
-            <h2 class="section-title">Finn "karrigan" Andersen</h2>
-            <p style="color:var(--text-secondary);margin-bottom:1.1rem;">
-              From Counter-Strike 1.6 prodigy to Astralis co-founder, FaZe Clan's Antwerp 2022 Major &amp; Intel Grand Slam mastermind, and his blockbuster April 2026 move to <strong>Team Falcons</strong> capped by lifting the <strong>IEM Cologne Major 2026</strong> at Lanxess Arena.
-            </p>
-            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.35rem;">
-              <span class="tag tag-gold">2x Major Champion</span>
-              <span class="tag tag-gold">Intel Grand Slam S4</span>
-              <span class="tag tag-ct">Team Falcons IGL</span>
-              <span class="tag">20+ S-Tier Trophies</span>
-            </div>
-            <a href="karrigan.html" class="btn btn-primary">Read Full karrigan Dossier</a>
-          </div>
-          <div class="hero-visual karrigan-portrait-frame" style="border-color:rgba(239,68,68,0.4);">
-            <img src="assets/images/karrigan.png" alt="Finn karrigan Andersen portrait" />
-            <div class="hero-hud-overlay">
-              <span style="color:#fca5a5;">THE ARCHITECT</span>
-              <span>ANTWERP '22 &bull; COLOGNE '26</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Minigames CTA Grid -->
-    <section class="section" style="padding-top:0.5rem;">
-      <div class="container card-grid-2">
-        <div class="panel panel-accent" style="display:flex;flex-direction:column;justify-content:space-between;gap:1.25rem;padding:2rem;">
-          <div>
-            <span class="eyebrow">04 // Endless Minigame</span>
-            <h2 class="section-title" style="margin-bottom:0.4rem;">Guess the Map Unlimited</h2>
-            <p class="section-desc">
-              Test your game sense across infinite rounds of zoomed CS2 map screenshots, rotated tactical radar slices, and callout intel challenges.
-            </p>
-          </div>
-          <div>
-            <a href="guess-the-map.html" class="btn btn-primary">Launch Unlimited Mode</a>
-          </div>
-        </div>
-
-        <div class="panel" style="border-top:3px solid var(--accent-ct);display:flex;flex-direction:column;justify-content:space-between;gap:1.25rem;padding:2rem;">
-          <div>
-            <span class="eyebrow">05 // Unboxing Sim</span>
-            <h2 class="section-title" style="margin-bottom:0.4rem;">CS2 Case Opening Simulator</h2>
-            <p class="section-desc">
-              Spin Fever, Gallery, Kilowatt, Revolution, Dreams &amp; Nightmares, and CS:GO Weapon Cases with authentic odds, floats, StatTrak&trade;, and your own inventory stash.
-            </p>
-          </div>
-          <div>
-            <a href="cases.html" class="btn btn-secondary" style="border-color:rgba(56,189,248,0.45);color:#7dd3fc;">Open CS2 Cases &rarr;</a>
-          </div>
-        </div>
       </div>
     </section>
   </main>
@@ -159,17 +169,45 @@
     CSNINJA_UI.renderHeader('home');
     CSNINJA_UI.renderFooter();
 
-    const essentialsEl = document.getElementById('cs-essentials-grid');
-    essentialsEl.innerHTML = CSNINJA_DATA.csEssentials.map(item => `
-      <article class="panel panel-accent">
-        <span class="tag tag-gold" style="margin-bottom:0.7rem;">${item.tag}</span>
-        <h3 style="font-size:1.15rem;margin-bottom:0.45rem;">${item.title}</h3>
-        <p style="color:var(--text-secondary);font-size:0.92rem;margin:0;">${item.desc}</p>
-      </article>
+    const k = CSNINJA_DATA.karrigan;
+
+    // Rotating quote altar
+    let qIndex = 0;
+    const quoteEl = document.getElementById('shrine-quote-text');
+    quoteEl.textContent = k.quotes[0];
+    document.getElementById('next-quote-btn').addEventListener('click', () => {
+      qIndex = (qIndex + 1) % k.quotes.length;
+      quoteEl.textContent = k.quotes[qIndex];
+    });
+
+    // Team history badge strip
+    document.getElementById('home-team-strip').innerHTML = k.teamHistoryMap.map(stop => `
+      <a href="karrigan.html?team=${stop.id}#team-map" class="team-pill-card" style="--team-color:${stop.color};">
+        <img src="${stop.logo}" alt="${stop.team} logo" />
+        <div>
+          <div style="font-family:var(--font-display);font-weight:700;font-size:0.9rem;text-transform:uppercase;">${stop.short}</div>
+          <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--text-muted);">${stop.years}</div>
+        </div>
+      </a>
     `).join('');
 
-    const mapsEl = document.getElementById('home-maps-preview');
-    mapsEl.innerHTML = CSNINJA_DATA.maps.slice(0, 6).map(m => `
+    // Gallery preview (4 iconic shots)
+    const featuredPhotos = [k.gallery[0], k.gallery[5], k.gallery[6], k.gallery[9]];
+    document.getElementById('home-gallery-preview').innerHTML = featuredPhotos.map(p => `
+      <a href="karrigan.html#photo-shrine" class="map-card">
+        <div class="map-thumb" style="aspect-ratio:4/3;">
+          <img src="${p.src}" alt="${p.title}" style="object-position:center top;" />
+          <span class="tag tag-gold map-thumb-badge">${p.era}</span>
+        </div>
+        <div class="map-card-body">
+          <h3 style="font-size:1.05rem;margin:0;text-transform:uppercase;">${p.title}</h3>
+          <p style="color:var(--text-secondary);font-size:0.84rem;margin:0;">${p.caption}</p>
+        </div>
+      </a>
+    `).join('');
+
+    // Maps preview
+    document.getElementById('home-maps-preview').innerHTML = CSNINJA_DATA.maps.slice(0, 6).map(m => `
       <a href="maps.html#${m.id}" class="map-card">
         <div class="map-thumb">
           <img src="${m.image}" alt="${m.name} CS2 screenshot" />
@@ -180,7 +218,7 @@
             <h3>${m.name}</h3>
             <span class="tag">${m.code}</span>
           </div>
-          <p style="color:var(--text-secondary);font-size:0.88rem;margin:0;">${m.tagline}</p>
+          <p style="color:var(--text-secondary);font-size:0.86rem;margin:0;">${m.karriganNote}</p>
         </div>
       </a>
     `).join('');
