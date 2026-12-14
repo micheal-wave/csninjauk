@@ -111,6 +111,54 @@
       <section id="tab-contents" style="display:none;">
         <div class="skin-grid" id="contents-grid"></div>
       </section>
+
+      <!-- Sticker Craft Studio Panel -->
+      <section id="tab-craft" style="display:none;">
+        <div class="inspector-shell" style="margin-bottom:0;">
+          <div class="section-header" style="margin-bottom:1rem;">
+            <div>
+              <span class="eyebrow">karrigan Craft Bench // Up to 5 Stickers</span>
+              <h2 class="section-title" style="margin-bottom:0.2rem;">Custom Weapon Sticker Craft Studio</h2>
+              <p class="section-desc">
+                Select a weapon, add up to 5 karrigan Major autographs, drag &amp; rotate them on the canvas, adjust scrape wear (down to signature-only), and export as PNG.
+              </p>
+            </div>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+              <button class="btn btn-primary" id="craft-export-btn" type="button" style="padding:0.5rem 0.95rem;font-size:0.8rem;">Export PNG</button>
+              <button class="btn btn-secondary" id="craft-clear-btn" type="button" style="padding:0.5rem 0.95rem;font-size:0.8rem;">Clear Craft</button>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1rem;">
+            <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-muted);align-self:center;">WEAPON:</span>
+            <button class="filter-btn active" data-craft-weapon="ak47" type="button">AK-47 | Architect</button>
+            <button class="filter-btn" data-craft-weapon="awp" type="button">AWP | Lanxess</button>
+            <button class="filter-btn" data-craft-weapon="m4a1s" type="button">M4A1-S | Antwerp</button>
+          </div>
+
+          <canvas id="craft-canvas" class="craft-canvas" width="920" height="400"></canvas>
+
+          <div class="panel" style="margin-top:1rem;padding:1rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;align-items:center;">
+            <div>
+              <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--accent-gold);">SELECTED STICKER (<span id="craft-slot-count">0</span> / 5)</div>
+              <div id="craft-selected-name" style="font-size:0.88rem;font-weight:600;">Click a sticker below to place</div>
+            </div>
+            <label style="display:grid;gap:0.2rem;font-family:var(--font-mono);font-size:0.72rem;">
+              <span>ROTATION: <strong id="craft-rot-val">0°</strong></span>
+              <input type="range" id="craft-rot" min="-45" max="45" step="1" value="0" />
+            </label>
+            <label style="display:grid;gap:0.2rem;font-family:var(--font-mono);font-size:0.72rem;">
+              <span>SCRAPE WEAR: <strong id="craft-scrape-val">0%</strong></span>
+              <input type="range" id="craft-scrape" min="0" max="90" step="5" value="0" />
+            </label>
+          </div>
+
+          <div style="margin-top:1rem;">
+            <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-muted);margin-bottom:0.55rem;">AVAILABLE KARRIGAN MAJOR AUTOGRAPHS (CLICK TO ADD):</div>
+            <div class="sticker-grid" id="craft-sticker-picker"></div>
+          </div>
+        </div>
+      </section>
     </div>
   </main>
 

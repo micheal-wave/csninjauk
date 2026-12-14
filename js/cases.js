@@ -459,6 +459,8 @@
       activeTab = btn.dataset.simTab;
       document.getElementById('tab-inventory').style.display = activeTab === 'inventory' ? 'block' : 'none';
       document.getElementById('tab-contents').style.display = activeTab === 'contents' ? 'block' : 'none';
+      const craftEl = document.getElementById('tab-craft');
+      if (craftEl) craftEl.style.display = activeTab === 'craft' ? 'block' : 'none';
     });
   });
 
@@ -499,4 +501,195 @@
   updateStats();
   renderInventory();
   renderContents();
+})();
+
+// =========================================================
+// CUSTOM WEAPON STICKER CRAFT STUDIO
+// =========================================================
+(function () {
+  const canvas = document.getElementById('craft-canvas');
+  if (!canvas || !window.CSNINJA_DATA) return;
+  const ctx = canvas.getContext('2d');
+  const autographs = window.CSNINJA_DATA.karrigan.autographs || [];
+
+  let weapon = 'ak47';
+  const placed = []; // { name, img, x, y, rot, scrape }
+  let selectedIdx = -1;
+  let dragging = false;
+  let dragOffX = 0;
+  let dragOffY = 0;
+
+  function drawWeaponSilhouette() {
+    const w = canvas.width, h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+    const grad = ctx.createRadialGradient(w / 2, h / 2, 40, w / 2, h / 2, w * 0.6);
+    grad.addColorStop(0, '#192338');
+    grad.addColorStop(1, '#080b12');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.strokeStyle = 'rgba(245, 166, 35, 0.45)';
+    ctx.fillStyle = '#1e293b';
+    ctx.lineWidth = 2;
+
+    if (weapon === 'ak47') {
+      // Stock, receiver, handguard, barrel, magazine
+      ctx.beginPath();
+      ctx.moveTo(110, 210); ctx.lineTo(240, 175); ctx.lineTo(540, 175); ctx.lineTo(560, 195);
+      ctx.lineTo(790, 195); ctx.lineTo(790, 210); ctx.lineTo(560, 210); ctx.lineTo(540, 232);
+      ctx.lineTo(445, 232); ctx.lineTo(475, 315); ctx.lineTo(425, 325); ctx.lineTo(390, 232);
+      ctx.lineTo(305, 232); ctx.lineTo(285, 295); ctx.lineTo(250, 295); ctx.lineTo(265, 232);
+      ctx.lineTo(110, 265); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+    } else if (weapon === 'awp') {
+      ctx.beginPath();
+      ctx.moveTo(90, 200); ctx.lineTo(260, 180); ctx.lineTo(520, 180); ctx.lineTo(840, 188);
+      ctx.lineTo(840, 202); ctx.lineTo(520, 205); ctx.lineTo(485, 240); ctx.lineTo(260, 240);
+      ctx.lineTo(90, 260); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+      // Scope
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(320, 142, 190, 28);
+      ctx.strokeRect(320, 142, 190, 28);
+    } else {
+      // M4A1-S
+      ctx.beginPath();
+      ctx.moveTo(115, 195); ctx.lineTo(255, 180); ctx.lineTo(540, 180); ctx.lineTo(815, 192);
+      ctx.lineTo(815, 212); ctx.lineTo(540, 218); ctx.lineTo(440, 218); ctx.lineTo(455, 295);
+      ctx.lineTo(415, 295); ctx.lineTo(400, 218); ctx.lineTo(295, 218); ctx.lineTo(280, 285);
+      ctx.lineTo(248, 285); ctx.lineTo(260, 218); ctx.lineTo(115, 235); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+    }
+
+    ctx.fillStyle = 'rgba(245, 166, 35, 0.7)';
+    ctx.font = '700 13px "JetBrains Mono", monospace';
+    ctx.fillText(`CSNINJA // KARRIGAN CRAFT BENCH (${weapon.toUpperCase()})`, 24, 32);
+  }
+
+  function renderCraft() {
+    drawWeaponSilhouette();
+    placed.forEach((st, idx) => {
+      if (!st.img.complete) return;
+      ctx.save();
+      ctx.translate(st.x, st.y);
+      ctx.rotate((st.rot * Math.PI) / 180);
+      // Scrape wear simulates worn border & signature-only transparency
+      ctx.globalAlpha = Math.max(0.25, 1 - st.scrape / 120);
+      ctx.drawImage(st.img, -48, -48, 96, 96);
+      if (idx === selectedIdx) {
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = '#f5a623';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(-50, -50, 100, 100);
+      }
+      ctx.restore();
+    });
+    document.getElementById('craft-slot-count').textContent = placed.length;
+    const sel = placed[selectedIdx];
+    document.getElementById('craft-selected-name').textContent = sel ? sel.name : 'Click a sticker below to place';
+  }
+
+  document.getElementById('craft-sticker-picker').innerHTML = autographs.map((a, idx) => `
+    <button type="button" class="sticker-card" data-pick-sticker="${idx}" style="cursor:pointer;">
+      <img src="${a.image}" alt="${a.name}" />
+      <div style="font-family:var(--font-display);font-size:0.78rem;font-weight:700;line-height:1.2;">${a.name}</div>
+    </button>
+  `).join('');
+
+  document.querySelectorAll('[data-pick-sticker]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (placed.length >= 5) return;
+      const a = autographs[Number(btn.dataset.pickSticker)];
+      const img = new Image();
+      img.onload = () => renderCraft();
+      img.src = a.image;
+      placed.push({
+        name: a.name,
+        img,
+        x: 240 + placed.length * 105,
+        y: 202,
+        rot: 0,
+        scrape: 0
+      });
+      selectedIdx = placed.length - 1;
+      document.getElementById('craft-rot').value = 0;
+      document.getElementById('craft-rot-val').textContent = '0°';
+      document.getElementById('craft-scrape').value = 0;
+      document.getElementById('craft-scrape-val').textContent = '0%';
+      renderCraft();
+    });
+  });
+
+  document.querySelectorAll('[data-craft-weapon]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-craft-weapon]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      weapon = btn.dataset.craftWeapon;
+      renderCraft();
+    });
+  });
+
+  document.getElementById('craft-rot').addEventListener('input', (e) => {
+    if (selectedIdx < 0) return;
+    placed[selectedIdx].rot = Number(e.target.value);
+    document.getElementById('craft-rot-val').textContent = `${e.target.value}°`;
+    renderCraft();
+  });
+
+  document.getElementById('craft-scrape').addEventListener('input', (e) => {
+    if (selectedIdx < 0) return;
+    placed[selectedIdx].scrape = Number(e.target.value);
+    document.getElementById('craft-scrape-val').textContent = `${e.target.value}%`;
+    renderCraft();
+  });
+
+  canvas.addEventListener('mousedown', (e) => {
+    const r = canvas.getBoundingClientRect();
+    const mx = ((e.clientX - r.left) / r.width) * canvas.width;
+    const my = ((e.clientY - r.top) / r.height) * canvas.height;
+    for (let i = placed.length - 1; i >= 0; i--) {
+      if (Math.hypot(mx - placed[i].x, my - placed[i].y) <= 52) {
+        selectedIdx = i;
+        dragging = true;
+        dragOffX = mx - placed[i].x;
+        dragOffY = my - placed[i].y;
+        document.getElementById('craft-rot').value = placed[i].rot;
+        document.getElementById('craft-rot-val').textContent = `${placed[i].rot}°`;
+        document.getElementById('craft-scrape').value = placed[i].scrape;
+        document.getElementById('craft-scrape-val').textContent = `${placed[i].scrape}%`;
+        renderCraft();
+        return;
+      }
+    }
+  });
+
+  canvas.addEventListener('mousemove', (e) => {
+    if (!dragging || selectedIdx < 0) return;
+    const r = canvas.getBoundingClientRect();
+    placed[selectedIdx].x = ((e.clientX - r.left) / r.width) * canvas.width - dragOffX;
+    placed[selectedIdx].y = ((e.clientY - r.top) / r.height) * canvas.height - dragOffY;
+    renderCraft();
+  });
+
+  window.addEventListener('mouseup', () => { dragging = false; });
+
+  document.getElementById('craft-clear-btn').addEventListener('click', () => {
+    placed.length = 0;
+    selectedIdx = -1;
+    renderCraft();
+  });
+
+  document.getElementById('craft-export-btn').addEventListener('click', () => {
+    const prevSel = selectedIdx;
+    selectedIdx = -1;
+    renderCraft();
+    const link = document.createElement('a');
+    link.download = `csninja-karrigan-${weapon}-craft.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    selectedIdx = prevSel;
+    renderCraft();
+  });
+
+  renderCraft();
 })();

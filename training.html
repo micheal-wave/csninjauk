@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CS2 IGL Lab: Pick-Ban Veto, Strat Sim &amp; Clutch Trainer — CSNinja</title>
+  <meta name="description" content="Train like karrigan on CSNinja: Interactive BO3/BO5 Major Pick-Ban Veto, 11-11 Mid-Round Strat Economy Simulator, and 15-second 1vX Clutch Decision Trainer." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main class="section" style="padding-top:2.2rem;">
+    <div class="container">
+      <div class="section-header" style="margin-bottom:1.4rem;">
+        <div>
+          <span class="eyebrow">csninja://igl-lab // cs2 training ground</span>
+          <h1 class="section-title" style="margin-bottom:0.2rem;">karrigan's CS2 IGL Lab</h1>
+          <p class="section-desc">
+            Step into Finn "karrigan" Andersen's headset: draft Major Grand Final map vetoes, manage 11–11 overtime economy &amp; mid-round calls, and survive 15-second 1vX post-plant clutches.
+          </p>
+        </div>
+      </div>
+
+      <!-- Tool Tabs -->
+      <div class="filter-bar">
+        <button class="filter-btn active" data-lab-tab="veto" type="button">01 // Pick-Ban Veto</button>
+        <button class="filter-btn" data-lab-tab="strat" type="button">02 // Call the Strat (11–11)</button>
+        <button class="filter-btn" data-lab-tab="clutch" type="button">03 // 1vX Clutch Trainer</button>
+      </div>
+
+      <!-- 01: Pick-Ban Veto Mini-Game -->
+      <section id="lab-veto" class="inspector-shell">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.25rem;">
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">
+            <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-muted);">FORMAT:</span>
+            <button class="filter-btn active" data-veto-fmt="bo3" type="button">BO3</button>
+            <button class="filter-btn" data-veto-fmt="bo5" type="button">BO5 Grand Final</button>
+            <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-muted);margin-left:0.5rem;">OPPONENT:</span>
+            <button class="filter-btn active" data-veto-opp="Vitality" type="button">Team Vitality</button>
+            <button class="filter-btn" data-veto-opp="NAVI" type="button">Natus Vincere</button>
+          </div>
+          <button class="btn btn-secondary" id="veto-reset-btn" type="button" style="padding:0.45rem 0.9rem;font-size:0.78rem;">Restart Veto</button>
+        </div>
+
+        <div class="coach-cam" style="margin-bottom:1.25rem;">
+          <img src="assets/images/karrigan/karrigan-falcons-polo.jpg" alt="karrigan" />
+          <div>
+            <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--accent-gold);" id="veto-prompt-title">STEP 1: FALCONS BAN</div>
+            <div id="veto-prompt-desc" style="font-size:0.9rem;color:var(--text-primary);">Ban your opponent's strongest comfort map or your perma-ban.</div>
+          </div>
+        </div>
+
+        <div class="card-grid-4" id="veto-pool-grid" style="margin-bottom:1.25rem;"></div>
+        <div class="panel" id="veto-log-panel">
+          <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--accent-gold);margin-bottom:0.5rem;">VETO TIMELINE</div>
+          <div id="veto-log" style="display:flex;gap:0.5rem;flex-wrap:wrap;font-family:var(--font-mono);font-size:0.76rem;color:var(--text-secondary);">No bans/picks yet.</div>
+        </div>
+      </section>
+
+      <!-- 02: Mid-Round Call the Strat Economy Sim -->
+      <section id="lab-strat" class="inspector-shell" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1rem;">
+          <div>
+            <span class="tag tag-gold" id="strat-score-tag">ROUND 23 // 11–11</span>
+            <h2 style="margin:0.35rem 0 0;font-size:1.55rem;" id="strat-title">Overtime Economy &amp; Mid-Round Call</h2>
+          </div>
+          <button class="btn btn-primary" id="strat-next-btn" type="button" style="padding:0.5rem 0.95rem;font-size:0.8rem;">Next Scenario &rarr;</button>
+        </div>
+
+        <div class="inspector-grid">
+          <div class="radar-box">
+            <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-muted);margin-bottom:0.5rem;">LIVE RADAR INTEL &amp; ENEMY PINGS</div>
+            <div id="strat-radar-mount"></div>
+          </div>
+          <div style="display:grid;gap:0.85rem;">
+            <div class="panel" style="padding:1rem;">
+              <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--accent-ct);margin-bottom:0.35rem;">ECONOMY &amp; SITUATION</div>
+              <p id="strat-desc" style="margin:0;color:var(--text-primary);font-size:0.94rem;"></p>
+            </div>
+            <div id="strat-options" style="display:grid;gap:0.55rem;"></div>
+            <div id="strat-feedback" class="feedback-banner" style="display:none;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03: 1vX Clutch & Retake Decision Trainer -->
+      <section id="lab-clutch" class="inspector-shell" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1rem;">
+          <div>
+            <span class="tag tag-t" id="clutch-timer-tag">BOMB TICKING: 15s</span>
+            <h2 style="margin:0.35rem 0 0;font-size:1.55rem;" id="clutch-title">1vX Post-Plant Decision Trainer</h2>
+          </div>
+          <button class="btn btn-primary" id="clutch-next-btn" type="button" style="padding:0.5rem 0.95rem;font-size:0.8rem;">Next Clutch &rarr;</button>
+        </div>
+
+        <div class="panel" style="padding:1.25rem;margin-bottom:1rem;">
+          <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--accent-gold);margin-bottom:0.4rem;" id="clutch-meta"></div>
+          <p id="clutch-desc" style="margin:0;font-size:1.02rem;color:var(--text-primary);"></p>
+        </div>
+
+        <div class="card-grid-3" id="clutch-options"></div>
+        <div id="clutch-feedback" class="feedback-banner" style="display:none;"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+    CSNINJA_UI.renderHeader('training');
+    CSNINJA_UI.renderFooter();
+
+    // Lab Tab Switching
+    document.querySelectorAll('[data-lab-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-lab-tab]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const t = btn.dataset.labTab;
+        document.getElementById('lab-veto').style.display = t === 'veto' ? 'block' : 'none';
+        document.getElementById('lab-strat').style.display = t === 'strat' ? 'block' : 'none';
+        document.getElementById('lab-clutch').style.display = t === 'clutch' ? 'block' : 'none';
+      });
+    });
+
+    // =========================================================
+    // 01: PICK-BAN VETO MINI-GAME
+    // =========================================================
+    const ACTIVE_POOL = CSNINJA_DATA.maps.filter(m => m.pool === 'Active Duty');
+    const OPP_STRENGTH = {
+      Vitality: { inferno: 74, nuke: 71, mirage: 68, dust2: 65, ancient: 58, anubis: 61, cache: 55 },
+      NAVI: { mirage: 75, ancient: 72, nuke: 67, inferno: 64, dust2: 60, anubis: 59, cache: 54 }
+    };
+    const KARRIGAN_WIN = { inferno: 72, nuke: 74, mirage: 70, ancient: 68, anubis: 64, dust2: 62, cache: 66 };
+
+    let vetoFmt = 'bo3';
+    let vetoOpp = 'Vitality';
+    let vetoSeq = [];
+    let vetoStep = 0;
+    let vetoStatus = {}; // mapId -> { action: 'BAN'|'PICK'|'DECIDER', by: string }
+
+    function buildVetoSeq() {
+      vetoSeq = vetoFmt === 'bo3'
+        ? [
+            { by: 'Falcons (You)', action: 'BAN' },
+            { by: vetoOpp, action: 'BAN' },
+            { by: 'Falcons (You)', action: 'PICK' },
+            { by: vetoOpp, action: 'PICK' },
+            { by: 'Falcons (You)', action: 'BAN' },
+            { by: vetoOpp, action: 'BAN' }
+          ]
+        : [
+            { by: 'Falcons (You)', action: 'BAN' },
+            { by: vetoOpp, action: 'BAN' },
+            { by: 'Falcons (You)', action: 'PICK' },
+            { by: vetoOpp, action: 'PICK' },
+            { by: 'Falcons (You)', action: 'PICK' },
+            { by: vetoOpp, action: 'PICK' }
+          ];
+    }
+
+    function resetVeto() {
+      buildVetoSeq();
+      vetoStep = 0;
+      vetoStatus = {};
+      renderVeto();
+    }
+
+    function aiTurn() {
+      if (vetoStep >= vetoSeq.length) return;
+      const cur = vetoSeq[vetoStep];
+      if (!cur || cur.by === 'Falcons (You)') return;
+
+      const remaining = ACTIVE_POOL.filter(m => !vetoStatus[m.id]);
+      if (!remaining.length) return;
+      const oppRates = OPP_STRENGTH[vetoOpp];
+      remaining.sort((a, b) => cur.action === 'PICK' ? (oppRates[b.id] - oppRates[a.id]) : (KARRIGAN_WIN[b.id] - KARRIGAN_WIN[a.id]));
+      const chosen = remaining[0];
+      vetoStatus[chosen.id] = { action: cur.action, by: cur.by };
+      vetoStep += 1;
+
+      if (vetoStep >= vetoSeq.length) {
+        const last = ACTIVE_POOL.find(m => !vetoStatus[m.id]);
+        if (last) vetoStatus[last.id] = { action: 'DECIDER', by: 'Remaining' };
+      }
+      renderVeto();
+    }
+
+    function renderVeto() {
+      const cur = vetoSeq[vetoStep];
+      const titleEl = document.getElementById('veto-prompt-title');
+      const descEl = document.getElementById('veto-prompt-desc');
+
+      if (!cur) {
+        titleEl.textContent = 'VETO COMPLETE // READY FOR SERVER';
+        descEl.textContent = 'Check your locked-in picks and decider below. karrigan approves the preparation!';
+      } else {
+        titleEl.textContent = `STEP ${vetoStep + 1} OF ${vetoSeq.length}: ${cur.by.toUpperCase()} ${cur.action}`;
+        descEl.textContent = cur.action === 'BAN'
+          ? `Click a map to BAN it against ${vetoOpp}.`
+          : `Click a map to PICK it for your ${vetoFmt.toUpperCase()} series.`;
+      }
+
+      const grid = document.getElementById('veto-pool-grid');
+      grid.innerHTML = ACTIVE_POOL.map(m => {
+        const st = vetoStatus[m.id];
+        const disabled = Boolean(st) || !cur || cur.by !== 'Falcons (You)';
+        return `
+          <button type="button" class="panel" data-veto-map="${m.id}" ${disabled ? 'disabled' : ''} style="text-align:left;padding:0.85rem;opacity:${st && st.action === 'BAN' ? '0.42' : '1'};border-color:${st && st.action !== 'BAN' ? 'var(--accent-gold)' : 'var(--border-subtle)'};">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.4rem;">
+              <strong style="font-family:var(--font-display);font-size:1.1rem;">${m.name}</strong>
+              ${st ? `<span class="tag ${st.action === 'BAN' ? 'tag-t' : 'tag-gold'}">${st.action}</span>` : `<span class="tag">OPEN</span>`}
+            </div>
+            <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-secondary);">
+              karrigan Win%: <strong style="color:var(--accent-emerald);">${KARRIGAN_WIN[m.id]}%</strong> · ${vetoOpp}: <strong>${OPP_STRENGTH[vetoOpp][m.id]}%</strong>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-veto-map]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.vetoMap;
+          if (vetoStatus[id] || !cur || cur.by !== 'Falcons (You)') return;
+          vetoStatus[id] = { action: cur.action, by: cur.by };
+          vetoStep += 1;
+          if (vetoStep >= vetoSeq.length) {
+            const last = ACTIVE_POOL.find(m => !vetoStatus[m.id]);
+            if (last) vetoStatus[last.id] = { action: 'DECIDER', by: 'Remaining' };
+          }
+          renderVeto();
+          setTimeout(aiTurn, 420);
+        });
+      });
+
+      const entries = Object.entries(vetoStatus);
+      document.getElementById('veto-log').innerHTML = entries.length
+        ? entries.map(([id, st]) => `<span class="tag ${st.action === 'BAN' ? 'tag-t' : 'tag-gold'}">${st.action}: ${id.toUpperCase()} (${st.by})</span>`).join('')
+        : 'No bans/picks yet.';
+    }
+
+    document.querySelectorAll('[data-veto-fmt]').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('[data-veto-fmt]').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      vetoFmt = b.dataset.vetoFmt;
+      resetVeto();
+    }));
+    document.querySelectorAll('[data-veto-opp]').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('[data-veto-opp]').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      vetoOpp = b.dataset.vetoOpp;
+      resetVeto();
+    }));
+    document.getElementById('veto-reset-btn').addEventListener('click', resetVeto);
+    resetVeto();
+
+    // =========================================================
+    // 02: MID-ROUND CALL THE STRAT ECONOMY SIM
+    // =========================================================
+    const STRAT_SCENARIOS = [
+      {
+        mapId: 'mirage',
+        score: 'ROUND 23 // 11–11',
+        title: 'T-Side Half-Buy ($4,100 Loss Bonus)',
+        desc: 'You have 2 AKs, 3 Galils, 2 smokes, and 25 seconds left. CTs just double-naded Top Mid and one CT rotated from B to Connector.',
+        options: [
+          { label: 'Late-Clock B Apartments Explode (Zero-Utility B)', ok: true, note: 'Classic karrigan! Conditioning CTs to stack Mid/Connector leaves B anchor isolated with no utility.' },
+          { label: 'Dry-Peek A Ramp into Full CT Crossfire', ok: false, note: 'With only 25s and no A-site wall smokes left, dry-peeking Stairs/Jungle is a trap.' },
+          { label: 'Save 2 AKs in T-Spawn at 11–11', ok: false, note: 'At 11–11 with $4,100 loss bonus, giving up a gun round hands over match point!' }
+        ]
+      },
+      {
+        mapId: 'nuke',
+        score: 'ROUND 24 // 12–11',
+        title: 'Match Point Force-Buy vs Full Buy',
+        desc: 'You are on $2,350 each (Deagles + 1 Scout + 2 flashes). CTs are playing standard 2 Outside, 1 Ramp, 2 A-Site.',
+        options: [
+          { label: 'Fast 5-Man Squeaky + Vent Drop into B', ok: true, note: 'karrigan special: force-buys thrive on close-range chaos and fast Vent drops before Outside CTs can help.' },
+          { label: 'Slow Outside Default With Deagles', ok: false, note: 'Taking long-range Outside duels against CT M4s and an AWP throws away your close-range Deagle advantage.' },
+          { label: '4-1 Split With No Smokes', ok: false, note: 'Without Outside smokes, crossing Yard with Deagles is free kills for Garage.' }
+        ]
+      }
+    ];
+    let stratIdx = 0;
+
+    function renderStrat() {
+      const sc = STRAT_SCENARIOS[stratIdx];
+      const map = CSNINJA_DATA.maps.find(m => m.id === sc.mapId);
+      document.getElementById('strat-score-tag').textContent = sc.score;
+      document.getElementById('strat-title').textContent = `${map.name}: ${sc.title}`;
+      document.getElementById('strat-desc').textContent = sc.desc;
+      document.getElementById('strat-radar-mount').innerHTML = CSNINJA_UI.renderRadarSvg(map, { showLabels: true });
+      document.getElementById('strat-feedback').style.display = 'none';
+
+      const optsEl = document.getElementById('strat-options');
+      optsEl.innerHTML = sc.options.map((o, i) => `
+        <button type="button" class="guess-btn" data-sopt="${i}" style="text-transform:none;justify-content:flex-start;">${o.label}</button>
+      `).join('');
+
+      optsEl.querySelectorAll('[data-sopt]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const chosen = sc.options[Number(btn.dataset.sopt)];
+          optsEl.querySelectorAll('button').forEach((b, idx) => {
+            b.disabled = true;
+            if (sc.options[idx].ok) b.classList.add('correct');
+            else if (idx === Number(btn.dataset.sopt)) b.classList.add('wrong');
+          });
+          const fb = document.getElementById('strat-feedback');
+          fb.style.display = 'flex';
+          fb.className = `feedback-banner ${chosen.ok ? 'is-correct' : 'is-wrong'}`;
+          fb.innerHTML = `<div><strong>${chosen.ok ? 'KARRIGAN APPROVES!' : 'BAD CALL!'}</strong><div style="font-size:0.86rem;color:var(--text-secondary);margin-top:0.2rem;">${chosen.note}</div></div>`;
+        });
+      });
+    }
+    document.getElementById('strat-next-btn').addEventListener('click', () => {
+      stratIdx = (stratIdx + 1) % STRAT_SCENARIOS.length;
+      renderStrat();
+    });
+    renderStrat();
+
+    // =========================================================
+    // 03: 1vX CLUTCH & RETAKE DECISION TRAINER
+    // =========================================================
+    const CLUTCH_SCENARIOS = [
+      {
+        meta: 'INFERNO B-SITE // 1v2 POST-PLANT // 14s ON BOMB // 1 FLASHBANG',
+        title: 'CT Retake: First Box Plant',
+        desc: 'Bomb is planted for Banana. One T is spotted Coffins, the other is likely New Box. You have a kit and 14 seconds.',
+        options: [
+          { title: 'Tap-Fake Defuse + Flash Coffins', ok: true, note: 'Forces the Coffins player to peek into your flash while isolating a clean 1v1 before sticking!' },
+          { title: 'Stick Full 5s Defuse Immediately', ok: false, note: 'With two Ts alive and 14s left, sticking blind gets you spammed from Coffins.' },
+          { title: 'Walk Quietly Through CT Spawn', ok: false, note: 'No time! With 14s left and a 5s kit, you must force contact now.' }
+        ]
+      },
+      {
+        meta: 'MIRAGE A-SITE // 1v1 RETAKE // 11s ON BOMB // NO UTILITY',
+        title: 'CT Retake: Triple Box 1v1',
+        desc: 'You have 40 HP, M4A1-S, and a defuse kit. The last T was heard jumping behind Triple Box 3 seconds ago.',
+        options: [
+          { title: 'Tap Defuse, Hold Triple Left-Side Angle', ok: true, note: 'karrigan clutch instinct: you have a kit—tap it, pre-aim the wide swing, and win the 1v1.' },
+          { title: 'Run Around Ticket Checking Palace', ok: false, note: 'Wastes precious seconds when you already have audio on Triple!' },
+          { title: 'Save Your M4A1-S', ok: false, note: 'In a winnable 1v1 with a kit, karrigan ALWAYS goes for the hero defuse!' }
+        ]
+      }
+    ];
+    let clutchIdx = 0;
+    let clutchSec = 15;
+    let clutchTimer = null;
+
+    function startClutch() {
+      clearInterval(clutchTimer);
+      clutchSec = 15;
+      const sc = CLUTCH_SCENARIOS[clutchIdx];
+      document.getElementById('clutch-timer-tag').textContent = `BOMB TICKING: ${clutchSec}s`;
+      document.getElementById('clutch-meta').textContent = sc.meta;
+      document.getElementById('clutch-title').textContent = sc.title;
+      document.getElementById('clutch-desc').textContent = sc.desc;
+      document.getElementById('clutch-feedback').style.display = 'none';
+
+      const optsEl = document.getElementById('clutch-options');
+      optsEl.innerHTML = sc.options.map((o, i) => `
+        <button type="button" class="panel" data-copt="${i}" style="text-align:left;cursor:pointer;">
+          <strong style="font-family:var(--font-display);font-size:1.05rem;">${o.title}</strong>
+        </button>
+      `).join('');
+
+      clutchTimer = setInterval(() => {
+        clutchSec -= 1;
+        document.getElementById('clutch-timer-tag').textContent = `BOMB TICKING: ${Math.max(0, clutchSec)}s`;
+        if (clutchSec <= 0) clearInterval(clutchTimer);
+      }, 1000);
+
+      optsEl.querySelectorAll('[data-copt]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          clearInterval(clutchTimer);
+          const chosen = sc.options[Number(btn.dataset.copt)];
+          optsEl.querySelectorAll('button').forEach((b, idx) => {
+            b.disabled = true;
+            if (sc.options[idx].ok) b.style.borderColor = 'var(--accent-emerald)';
+            else if (idx === Number(btn.dataset.copt)) b.style.borderColor = 'var(--accent-crimson)';
+          });
+          const fb = document.getElementById('clutch-feedback');
+          fb.style.display = 'flex';
+          fb.className = `feedback-banner ${chosen.ok ? 'is-correct' : 'is-wrong'}`;
+          fb.innerHTML = `<div><strong>${chosen.ok ? 'CLUTCH DEFUSED!' : 'BOMB DETONATED!'}</strong><div style="font-size:0.86rem;color:var(--text-secondary);margin-top:0.2rem;">${chosen.note}</div></div>`;
+        });
+      });
+    }
+
+    document.getElementById('clutch-next-btn').addEventListener('click', () => {
+      clutchIdx = (clutchIdx + 1) % CLUTCH_SCENARIOS.length;
+      startClutch();
+    });
+    startClutch();
+  </script>
+</body>
+</html>

@@ -3,198 +3,187 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Finn "karrigan" Andersen Shrine & Team History Map — CSninja</title>
-  <meta name="description" content="The complete Finn 'karrigan' Andersen shrine on CSninja: interactive Team History World Map with team logos, Major trophy showcase, autograph vault, photo gallery, and IGL trivia." />
+  <title>The karrigan Shrine, Team History Map &amp; Crosshair Lab — CSNinja</title>
+  <meta name="description" content="The ultimate shrine to Finn 'karrigan' Andersen on CSNinja: Interactive Team History Map Viewer, Live CS2 Crosshair & Sensitivity Lab, Major Autograph Vault, Photo Gallery, and Lore Quiz." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
-  <link rel="icon" type="image/x-icon" href="assets/images/karrigan.ico">
 </head>
 <body>
   <div id="site-header-mount"></div>
 
   <main>
-    <!-- Hero Shrine Banner -->
+    <!-- Hero Banner -->
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow">csninja://karrigan // supreme igl shrine</span>
+          <span class="eyebrow">csninja://karrigan // the architect shrine</span>
           <h1 class="hero-title">Finn <span>"karrigan"</span> Andersen</h1>
           <p class="hero-lead">
-            From Counter-Strike 1.6 prodigy to the architect of the greatest international squads in Counter-Strike history. Over sixteen years at Tier-1, karrigan proved that fearless mid-round calling outlasts every meta shift.
+            From Counter-Strike 1.6 prodigy to the architect of the greatest international squads in Counter-Strike history. Over sixteen years at Tier-1, karrigan proved that fearless calling outlasts every meta shift.
           </p>
 
-          <div class="panel" style="padding:1rem 1.2rem;margin-bottom:1.25rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.75rem;font-size:0.88rem;">
+          <div class="panel" style="padding:1rem 1.2rem;margin-bottom:1.35rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.75rem;font-size:0.88rem;">
             <div><span style="color:var(--text-muted);font-family:var(--font-mono);font-size:0.72rem;display:block;">BORN</span><strong id="k-born"></strong></div>
             <div><span style="color:var(--text-muted);font-family:var(--font-mono);font-size:0.72rem;display:block;">NATIONALITY</span><strong id="k-nat"></strong></div>
             <div><span style="color:var(--text-muted);font-family:var(--font-mono);font-size:0.72rem;display:block;">ROLE</span><strong id="k-role"></strong></div>
             <div><span style="color:var(--text-muted);font-family:var(--font-mono);font-size:0.72rem;display:block;">CURRENT TEAM</span><strong id="k-team" style="color:var(--accent-gold);"></strong></div>
           </div>
 
-          <div style="display:flex;gap:0.65rem;flex-wrap:wrap;margin-bottom:1.35rem;">
-            <a href="#team-map" class="btn btn-primary">Team History Map</a>
-            <a href="cases.html" class="btn btn-crimson">Unbox karrigan Stickers</a>
-            <a href="#photo-shrine" class="btn btn-secondary">Photo Gallery</a>
-          </div>
-
           <div class="stat-strip" style="grid-template-columns:repeat(4,minmax(0,1fr));" id="k-stats"></div>
         </div>
 
-        <div class="hero-visual karrigan-portrait-frame" style="border-color:rgba(239,68,68,0.45);">
-          <img src="assets/images/karrigan.png" alt="Finn karrigan Andersen player portrait" />
-          <div class="hero-hud-overlay">
-            <span style="color:#fca5a5;">2x MAJOR CHAMPION</span>
-            <span>ANTWERP '22 • COLOGNE '26</span>
+        <div>
+          <div class="shrine-hero-frame">
+            <img id="k-hero-img" src="assets/images/karrigan/karrigan-antwerp-2022.jpg" alt="Finn karrigan Andersen" />
+            <div class="hero-hud-overlay">
+              <span id="k-hero-caption" style="color:#fca5a5;">PGL MAJOR ANTWERP CHAMPION</span>
+              <span id="k-hero-era">ANTWERP '22 &bull; COLOGNE '26</span>
+            </div>
           </div>
+          <div class="shrine-thumb-strip" id="k-hero-thumbs"></div>
         </div>
       </div>
     </section>
 
-    <!-- INTERACTIVE TEAM HISTORY MAP VIEWER -->
+    <!-- Interactive Team History Map Viewer -->
     <section class="section" id="team-map">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="eyebrow">01 // Interactive Dynasty Atlas</span>
-            <h2 class="section-title">karrigan Team History Map</h2>
+            <span class="eyebrow">01 // 2010 – 2026 Operations Map</span>
+            <h2 class="section-title">Team History Map Viewer</h2>
             <p class="section-desc">
-              Click any team logo pin across the map or use the chapter controls to follow karrigan's 11-team journey from Berlin 2010 to Cologne 2026.
+              Click any team crest on the tactical world map—or step through karrigan's 11-chapter journey from Berlin 1.6 to Riyadh &amp; Cologne 2026.
             </p>
           </div>
-          <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
-            <button class="btn btn-secondary" id="prev-team-btn" type="button" style="padding:0.5rem 0.9rem;font-size:0.8rem;">← Prev Era</button>
-            <button class="btn btn-primary" id="play-tour-btn" type="button" style="padding:0.5rem 0.95rem;font-size:0.8rem;">Auto-Tour Dynasty ▶</button>
-            <button class="btn btn-secondary" id="next-team-btn" type="button" style="padding:0.5rem 0.9rem;font-size:0.8rem;">Next Era →</button>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <button class="filter-btn" id="map-prev-btn" type="button">&larr; Prev Era</button>
+            <button class="filter-btn" id="map-next-btn" type="button">Next Era &rarr;</button>
+            <button class="filter-btn" id="map-tour-btn" type="button">Auto-Tour: OFF</button>
           </div>
         </div>
 
         <div class="team-map-shell">
-          <!-- Interactive SVG Map Canvas with Team Logo Pins -->
-          <div class="team-map-canvas" id="team-map-canvas"></div>
+          <div class="team-map-stage" id="team-map-stage">
+            <svg class="team-map-svg" viewBox="0 0 1000 540" aria-label="karrigan Team History Operations Map">
+              <defs>
+                <pattern id="kmap-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.045)" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect width="1000" height="540" fill="#070a10"/>
+              <rect width="1000" height="540" fill="url(#kmap-grid)"/>
+              <!-- Stylized tactical continents: North America, UK/Ireland, Europe, MENA -->
+              <path d="M40,140 L260,125 L310,200 L275,320 L195,380 L105,355 L45,250 Z" fill="rgba(56,189,248,0.06)" stroke="rgba(56,189,248,0.2)" stroke-width="1.2"/>
+              <path d="M365,165 L435,165 L445,280 L375,285 Z" fill="rgba(245,166,35,0.06)" stroke="rgba(245,166,35,0.2)" stroke-width="1.2"/>
+              <path d="M455,105 L685,115 L725,295 L590,340 L460,315 L455,210 Z" fill="rgba(245,166,35,0.07)" stroke="rgba(245,166,35,0.22)" stroke-width="1.2"/>
+              <path d="M735,320 L925,330 L940,475 L765,485 L725,400 Z" fill="rgba(16,185,129,0.07)" stroke="rgba(16,185,129,0.22)" stroke-width="1.2"/>
+              <text x="65" y="165" fill="rgba(148,163,184,0.4)" font-family="JetBrains Mono, monospace" font-size="11">NORTH AMERICA</text>
+              <text x="470" y="132" fill="rgba(148,163,184,0.4)" font-family="JetBrains Mono, monospace" font-size="11">EUROPE // MAJOR ARENAS</text>
+              <text x="750" y="348" fill="rgba(16,185,129,0.5)" font-family="JetBrains Mono, monospace" font-size="11">MENA // FALCONS HQ</text>
+              <polyline id="team-route-line" fill="none" stroke="rgba(245,166,35,0.42)" stroke-width="2.2" stroke-dasharray="6 5" stroke-linecap="round" stroke-linejoin="round" points=""/>
+            </svg>
+            <div id="team-map-pins"></div>
+          </div>
 
-          <!-- Active Team Chapter Dossier -->
-          <aside class="panel panel-accent" id="team-map-detail" style="display:flex;flex-direction:column;gap:0.9rem;"></aside>
+          <aside class="panel panel-accent" id="team-map-dossier"></aside>
         </div>
-
-        <!-- Bottom Team Selector Strip -->
-        <div class="team-badge-strip" id="team-map-strip" style="margin-top:1.1rem;"></div>
       </div>
     </section>
 
-    <!-- Major Championships Highlight -->
+    <!-- Live CS2 Crosshair & Sensitivity Lab -->
+    <section class="section" id="crosshair-lab" style="padding-top:1rem;">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">02 // Live CS2 Crosshair &amp; Sensitivity Lab</span>
+            <h2 class="section-title">Aim Like The Architect</h2>
+            <p class="section-desc">
+              Pre-loaded with karrigan's exact CS2 settings (<strong>800 DPI · 1.05 Sens · 840 eDPI · 1280×960 4:3 Stretched</strong>). Click targets on the live canvas, tweak his crosshair, or copy his CS2 import code.
+            </p>
+          </div>
+          <div style="display:flex;gap:0.55rem;flex-wrap:wrap;">
+            <button class="btn btn-primary" id="copy-xhair-btn" type="button" style="padding:0.55rem 1rem;font-size:0.8rem;">Copy CS2 Code</button>
+            <button class="btn btn-secondary" id="reset-xhair-btn" type="button" style="padding:0.55rem 1rem;font-size:0.8rem;">Reset to karrigan</button>
+          </div>
+        </div>
+
+        <div class="inspector-shell">
+          <div class="inspector-grid">
+            <div>
+              <canvas id="xhair-canvas" class="crosshair-canvas" width="720" height="405"></canvas>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:0.75rem;font-family:var(--font-mono);font-size:0.76rem;color:var(--text-secondary);">
+                <span>TARGETS HIT: <strong id="xhair-hits" style="color:var(--accent-gold);">0</strong></span>
+                <span>ACCURACY: <strong id="xhair-acc" style="color:var(--accent-emerald);">100%</strong></span>
+                <span>EDPI: <strong style="color:var(--text-primary);">840 (1.05 @ 800 DPI)</strong></span>
+              </div>
+            </div>
+
+            <div style="display:grid;gap:0.85rem;">
+              <div class="panel" style="padding:0.9rem 1rem;">
+                <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--accent-gold);margin-bottom:0.35rem;">CS2 CROSSHAIR IMPORT CODE</div>
+                <code id="xhair-code-display" style="font-family:var(--font-mono);font-size:0.78rem;color:var(--text-primary);word-break:break-all;">CSF5QOXSt8HsLzNDdXwUUWkR6JsQokQ6KmJxfNzrPurHwO</code>
+              </div>
+
+              <div class="panel" style="padding:1rem;display:grid;gap:0.75rem;">
+                <label style="display:grid;gap:0.25rem;font-family:var(--font-mono);font-size:0.74rem;">
+                  <span>GAP: <strong id="val-gap">-3</strong></span>
+                  <input type="range" id="ctrl-gap" min="-5" max="5" step="0.5" value="-3" />
+                </label>
+                <label style="display:grid;gap:0.25rem;font-family:var(--font-mono);font-size:0.74rem;">
+                  <span>LENGTH: <strong id="val-len">2.5</strong></span>
+                  <input type="range" id="ctrl-len" min="1" max="8" step="0.5" value="2.5" />
+                </label>
+                <label style="display:grid;gap:0.25rem;font-family:var(--font-mono);font-size:0.74rem;">
+                  <span>THICKNESS: <strong id="val-thick">1</strong></span>
+                  <input type="range" id="ctrl-thick" min="0.5" max="3" step="0.5" value="1" />
+                </label>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;">
+                  <div style="display:flex;gap:0.4rem;align-items:center;">
+                    <span style="font-family:var(--font-mono);font-size:0.74rem;">COLOR:</span>
+                    <button class="filter-btn active" data-xcolor="#00ff88" type="button" style="padding:0.25rem 0.6rem;">Green</button>
+                    <button class="filter-btn" data-xcolor="#00e5ff" type="button" style="padding:0.25rem 0.6rem;">Cyan</button>
+                    <button class="filter-btn" data-xcolor="#ffd700" type="button" style="padding:0.25rem 0.6rem;">Gold</button>
+                  </div>
+                  <button class="filter-btn" id="ctrl-dot" type="button" style="padding:0.25rem 0.65rem;">Center Dot: OFF</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Major Autograph Sticker Vault -->
     <section class="section" style="padding-top:1rem;">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="eyebrow">02 // Crown Jewels</span>
-            <h2 class="section-title">Two Historic Major Triumphs</h2>
+            <span class="eyebrow">03 // Autograph Vault</span>
+            <h2 class="section-title">Major Autograph Stickers (2015–2026)</h2>
             <p class="section-desc">
-              Four years apart, across two powerhouse international organizations, karrigan etched his name onto Counter-Strike's biggest stage trophies.
+              Every era of karrigan's Major autograph stickers—from Cologne 2015 TSM Gold to Antwerp 2022 Champion Gold &amp; Singapore 2026 Falcons Gold.
             </p>
           </div>
+          <a href="cases.html" class="btn btn-primary">Unbox &amp; Craft These &rarr;</a>
         </div>
-
-        <div class="card-grid-2">
-          <article class="panel panel-accent">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.7rem;">
-              <span class="tag tag-gold">Major #1 // May 2022</span>
-              <span class="tag">FaZe Clan</span>
-            </div>
-            <div class="map-thumb" style="border-radius:var(--radius-sm);margin-bottom:0.9rem;">
-              <img src="assets/images/karrigan/karrigan-antwerp-2022.jpg" alt="karrigan lifting PGL Major Antwerp 2022" style="object-position:center top;" />
-            </div>
-            <h3 style="font-size:1.5rem;margin-bottom:0.5rem;">PGL Major Antwerp 2022</h3>
-            <p style="color:var(--text-secondary);margin-bottom:0.8rem;">
-              After falling agonizingly short in Boston 2018, karrigan returned to FaZe Clan and guided rain, Twistzz, broky, and ropz past Natus Vincere in Antwerp—becoming the <strong>first In-Game Leader ever to win a Counter-Strike Major with an international roster</strong>.
-            </p>
-            <div class="tag tag-green">Milestone: HLTV IGL of the Year 2022 & Intel Grand Slam S4</div>
-          </article>
-
-          <article class="panel" style="border-top:3px solid var(--accent-crimson);">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.7rem;">
-              <span class="tag tag-t">Major #2 // June 2026</span>
-              <span class="tag">Team Falcons</span>
-            </div>
-            <div class="map-thumb" style="border-radius:var(--radius-sm);margin-bottom:0.9rem;">
-              <img src="assets/images/karrigan/karrigan-falcons-crest.jpg" alt="karrigan pointing to Team Falcons crest" style="object-position:center top;" />
-            </div>
-            <h3 style="font-size:1.5rem;margin-bottom:0.5rem;">IEM Cologne Major 2026</h3>
-            <p style="color:var(--text-secondary);margin-bottom:0.8rem;">
-              Following a bold April 2026 transfer from FaZe to Team Falcons—reuniting with NiKo and coach zonic alongside AWPer m0NESY—karrigan orchestrated a ruthless <strong>3–0 Grand Final sweep over FURIA</strong> inside Cologne's Lanxess Arena.
-            </p>
-            <div class="tag tag-gold">Milestone: 2nd Major Title in Cathedral of CS</div>
-          </article>
-        </div>
+        <div class="sticker-grid" id="k-sticker-vault"></div>
       </div>
     </section>
 
-    <!-- Autograph Sticker Vault -->
-    <section class="section" style="padding-top:1rem;" id="sticker-vault">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="eyebrow">03 // 2015 – 2026 Signatures</span>
-            <h2 class="section-title">karrigan Major Autograph Vault</h2>
-            <p class="section-desc">
-              Every karrigan Major sticker in the CSninja archive—or open the <strong>karrigan Shrine Capsule</strong> to earn and download them directly.
-            </p>
-          </div>
-          <a href="cases.html" class="btn btn-primary">Unbox & Download Stickers →</a>
-        </div>
-
-        <div class="skin-grid" id="k-stickers-grid"></div>
-      </div>
-    </section>
-
-    <!-- Photo Shrine Gallery -->
-    <section class="section" style="padding-top:1rem;" id="photo-shrine">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="eyebrow">04 // Visual Shrine</span>
-            <h2 class="section-title">The karrigan Photo Archive</h2>
-            <p class="section-desc">
-              Eleven defining snapshots across Fnatic, TSM, FaZe Clan, and Team Falcons.
-            </p>
-          </div>
-        </div>
-
-        <div class="card-grid-3" id="k-gallery-grid"></div>
-      </div>
-    </section>
-
-    <!-- Career Timeline -->
+    <!-- Shrine Photo Gallery -->
     <section class="section" style="padding-top:1rem;">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="eyebrow">05 // 2010 – 2026</span>
-            <h2 class="section-title">Career Timeline</h2>
-            <p class="section-desc">
-              Every chapter of karrigan's 16-year Tier-1 journey across 1.6, CS:GO, and Counter-Strike 2.
-            </p>
-          </div>
-          <div class="filter-bar" style="margin:0;">
-            <button class="filter-btn active" data-era="all">All Eras</button>
-            <button class="filter-btn" data-era="majors">Major-Winning Eras</button>
+            <span class="eyebrow">04 // Visual Archive</span>
+            <h2 class="section-title">The karrigan Shrine Gallery</h2>
+            <p class="section-desc">Click any photo to inspect it full-size.</p>
           </div>
         </div>
-
-        <div class="timeline" id="k-timeline"></div>
-      </div>
-    </section>
-
-    <!-- Tactical Mind -->
-    <section class="section" style="padding-top:1rem;">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="eyebrow">06 // Playbook DNA</span>
-            <h2 class="section-title">What Makes karrigan's Calling Different</h2>
-          </div>
-        </div>
-        <div class="card-grid-4" id="k-traits"></div>
+        <div class="gallery-grid" id="k-gallery"></div>
       </div>
     </section>
 
@@ -204,7 +193,7 @@
         <div class="inspector-shell">
           <div class="section-header" style="margin-bottom:1.25rem;">
             <div>
-              <span class="eyebrow">07 // Shrine Trial</span>
+              <span class="eyebrow">05 // Trivia Check</span>
               <h2 class="section-title" style="margin-bottom:0.2rem;">Test Your karrigan Lore</h2>
               <p class="section-desc">Six tactical history questions on the Captain.</p>
             </div>
@@ -215,6 +204,20 @@
       </div>
     </section>
   </main>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox-backdrop" id="k-lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-box">
+      <img id="lb-img" src="" alt="" />
+      <div style="padding:1rem 1.25rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;">
+        <div>
+          <strong id="lb-title" style="font-family:var(--font-display);font-size:1.15rem;"></strong>
+          <div id="lb-caption" style="font-size:0.86rem;color:var(--text-secondary);"></div>
+        </div>
+        <button class="btn btn-secondary" id="lb-close" type="button" style="padding:0.45rem 0.9rem;">Close</button>
+      </div>
+    </div>
+  </div>
 
   <div id="site-footer-mount"></div>
 
@@ -237,275 +240,275 @@
       </div>
     `).join('');
 
-    // --- INTERACTIVE TEAM HISTORY MAP VIEWER ---
-    const stops = k.teamHistoryMap;
-    const urlParams = new URLSearchParams(window.location.search);
-    let activeStepIdx = Math.max(0, stops.findIndex(s => s.id === urlParams.get('team')));
-    if (urlParams.get('team') === null) activeStepIdx = stops.length - 1; // Default to current Team Falcons or let user browse
+    // Hero photo switcher
+    const heroPhotos = k.gallery.slice(0, 6);
+    const heroImg = document.getElementById('k-hero-img');
+    const heroCap = document.getElementById('k-hero-caption');
+    const heroEra = document.getElementById('k-hero-era');
+    const heroThumbs = document.getElementById('k-hero-thumbs');
+
+    function setHero(idx) {
+      const p = heroPhotos[idx];
+      heroImg.src = p.src;
+      heroImg.alt = p.title;
+      heroCap.textContent = p.title.toUpperCase();
+      heroEra.textContent = p.era.toUpperCase();
+      heroThumbs.querySelectorAll('.shrine-thumb-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+    }
+    heroThumbs.innerHTML = heroPhotos.map((p, i) => `
+      <button class="shrine-thumb-btn ${i === 0 ? 'active' : ''}" type="button" data-kh="${i}">
+        <img src="${p.src}" alt="${p.title}" />
+      </button>
+    `).join('');
+    heroThumbs.querySelectorAll('[data-kh]').forEach(b => b.addEventListener('click', () => setHero(Number(b.dataset.kh))));
+    setHero(0);
+
+    // Team History Map Viewer
+    const eras = k.teamHistoryMap;
+    let activeEraIdx = eras.length - 1; // start on Team Falcons 2026
     let tourTimer = null;
 
-    function renderTeamMap() {
-      const activeStop = stops[activeStepIdx];
-      const canvasEl = document.getElementById('team-map-canvas');
+    document.getElementById('team-route-line').setAttribute(
+      'points',
+      eras.map(e => `${e.x},${e.y}`).join(' ')
+    );
 
-      // Build flight route polyline through all 11 stops
-      const routePoints = stops.map(s => `${s.x},${s.y}`).join(' ');
-      const traveledPoints = stops.slice(0, activeStepIdx + 1).map(s => `${s.x},${s.y}`).join(' ');
+    const pinsHost = document.getElementById('team-map-pins');
+    pinsHost.innerHTML = eras.map((e, idx) => `
+      <button
+        type="button"
+        class="team-map-pin ${idx === activeEraIdx ? 'active' : ''}"
+        data-era-idx="${idx}"
+        title="${e.team} (${e.years})"
+        style="left:${(e.x / 1000) * 100}%;top:${(e.y / 540) * 100}%;--pin-color:${e.color};"
+      >
+        <img src="${e.logo}" alt="${e.team}" />
+        <span class="team-map-pin-step">${e.step}</span>
+      </button>
+    `).join('');
 
-      const pinsHtml = stops.map((s, idx) => {
-        const isActive = idx === activeStepIdx;
-        const isVisited = idx <= activeStepIdx;
-        const leftPct = (s.x / 1000) * 100;
-        const topPct = (s.y / 500) * 100;
-        return `
-          <button
-            type="button"
-            class="map-team-pin ${isActive ? 'is-active' : ''} ${isVisited ? 'is-visited' : ''}"
-            data-stop-idx="${idx}"
-            style="left:${leftPct}%;top:${topPct}%;--pin-color:${s.color};"
-            title="#${s.step} ${s.team} (${s.years})"
-          >
-            <span class="pin-step">${s.step}</span>
-            <img src="${s.logo}" alt="${s.team}" />
-            <span class="pin-label">${s.short}</span>
-          </button>
-        `;
-      }).join('');
+    function renderEraDossier(idx) {
+      activeEraIdx = (idx + eras.length) % eras.length;
+      const e = eras[activeEraIdx];
+      pinsHost.querySelectorAll('.team-map-pin').forEach((p, i) => p.classList.toggle('active', i === activeEraIdx));
 
-      canvasEl.innerHTML = `
-        <svg class="world-map-svg" viewBox="0 0 1000 500" aria-label="karrigan Career World Map">
-          <defs>
-            <pattern id="k-map-grid" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
-            </pattern>
-            <radialGradient id="k-map-glow" cx="52%" cy="45%" r="55%">
-              <stop offset="0%" stop-color="rgba(245,166,35,0.14)"/>
-              <stop offset="100%" stop-color="rgba(8,10,15,0)"/>
-            </radialGradient>
-          </defs>
-          <rect width="1000" height="500" fill="#070a11"/>
-          <rect width="1000" height="500" fill="url(#k-map-grid)"/>
-          <rect width="1000" height="500" fill="url(#k-map-glow)"/>
-
-          <!-- Stylized Continents (North America, South America, Europe, Africa, Asia, Oceania) -->
-          <g fill="rgba(148,163,184,0.10)" stroke="rgba(148,163,184,0.25)" stroke-width="1.2">
-            <!-- North America -->
-            <path d="M75,115 L185,95 L275,115 L315,175 L275,245 L220,285 L185,325 L145,295 L105,235 L70,175 Z"/>
-            <!-- Greenland -->
-            <path d="M320,55 L385,48 L405,92 L355,115 L322,95 Z"/>
-            <!-- South America -->
-            <path d="M235,335 L305,345 L345,405 L305,475 L260,485 L235,415 Z"/>
-            <!-- Europe -->
-            <path d="M415,125 L495,95 L585,95 L635,135 L645,215 L595,265 L525,275 L465,265 L418,225 Z"/>
-            <!-- Africa -->
-            <path d="M445,285 L545,282 L615,325 L605,425 L545,472 L485,445 L455,365 Z"/>
-            <!-- Middle East & Asia -->
-            <path d="M635,120 L820,105 L935,155 L925,265 L855,345 L775,385 L715,355 L655,325 L625,255 Z"/>
-            <!-- Australia / Oceania -->
-            <path d="M815,395 L915,392 L935,455 L845,468 L810,435 Z"/>
-          </g>
-
-          <!-- Full Career Trajectory Dashed Line -->
-          <polyline points="${routePoints}" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="2" stroke-dasharray="6 6" />
-          <!-- Traveled Trajectory Highlight -->
-          <polyline points="${traveledPoints}" fill="none" stroke="#f5a623" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-
-          <!-- HUD Coordinates -->
-          <text x="24" y="30" fill="#f5a623" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">
-            KARRIGAN DYNASTY RADAR // CHAPTER ${activeStop.step} OF ${stops.length}
-          </text>
-          <text x="24" y="480" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="11">
-            CLICK ANY TEAM CREST PIN TO INSPECT ROSTER, ERA PHOTO & TROPHIES
-          </text>
-        </svg>
-        <div class="team-pins-layer">${pinsHtml}</div>
-      `;
-
-      // Bind pin clicks
-      canvasEl.querySelectorAll('[data-stop-idx]').forEach(pin => {
-        pin.addEventListener('click', () => {
-          stopAutoTour();
-          activeStepIdx = Number(pin.dataset.stopIdx);
-          renderTeamMap();
-        });
-      });
-
-      // Render Dossier Sidebar
-      const detailEl = document.getElementById('team-map-detail');
-      detailEl.innerHTML = `
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;">
-          <span class="tag tag-gold">CHAPTER 0${activeStop.step} // ${activeStop.years}</span>
-          <span class="tag">${activeStop.location}</span>
-        </div>
-
-        <div style="display:flex;align-items:center;gap:0.9rem;">
-          <div class="team-crest-box" style="border-color:${activeStop.color};">
-            <img src="${activeStop.logo}" alt="${activeStop.team} crest" />
+      document.getElementById('team-map-dossier').innerHTML = `
+        <div style="display:flex;align-items:center;gap:0.9rem;margin-bottom:0.85rem;">
+          <div class="team-crest-badge" style="width:54px;height:54px;border-color:${e.color};">
+            <img src="${e.logo}" alt="${e.team}" />
           </div>
           <div>
-            <h3 style="margin:0;font-size:1.35rem;text-transform:uppercase;line-height:1.15;">${activeStop.team}</h3>
-            <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--accent-gold);margin-top:0.2rem;">${activeStop.trophies}</div>
+            <span class="tag tag-gold">ERA #${e.step} // ${e.years}</span>
+            <h3 style="margin:0.25rem 0 0;font-size:1.35rem;">${e.team}</h3>
+            <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-muted);">${e.location} &bull; ${e.region}</div>
           </div>
         </div>
 
-        <div class="map-thumb" style="aspect-ratio:16/10;border-radius:var(--radius-sm);border:1px solid var(--border-subtle);">
-          <img src="${activeStop.photo}" alt="${activeStop.team} karrigan era" style="object-position:center top;" />
+        <div style="display:grid;grid-template-columns:${e.sticker ? '1fr 96px' : '1fr'};gap:0.75rem;align-items:center;margin-bottom:0.9rem;">
+          <img src="${e.photo}" alt="${e.team} karrigan" style="width:100%;aspect-ratio:16/10;object-fit:contain;background:#090c12;border-radius:8px;border:1px solid var(--border-subtle);" />
+          ${e.sticker ? `<div class="panel" style="padding:0.4rem;text-align:center;"><img src="${e.sticker}" alt="Major sticker" style="width:80px;height:80px;object-fit:contain;margin:0 auto;" /><div style="font-family:var(--font-mono);font-size:0.62rem;color:var(--accent-gold);">MAJOR STICKER</div></div>` : ''}
         </div>
 
-        <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;">${activeStop.summary}</p>
-
-        <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border-subtle);border-radius:6px;padding:0.65rem 0.8rem;">
-          <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--text-muted);margin-bottom:0.2rem;">KEY LINEUP</div>
-          <div style="font-size:0.84rem;font-weight:600;color:var(--text-primary);">${activeStop.roster}</div>
-        </div>
-
-        ${activeStop.sticker ? `
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;background:rgba(245,166,35,0.08);border:1px solid rgba(245,166,35,0.3);border-radius:8px;padding:0.55rem 0.8rem;">
-            <div style="display:flex;align-items:center;gap:0.65rem;">
-              <img src="${activeStop.sticker}" alt="Era sticker" style="width:44px;height:44px;object-fit:contain;" />
-              <div>
-                <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--accent-gold);">ERA AUTOGRAPH STICKER</div>
-                <div style="font-size:0.8rem;font-weight:600;">Available in Shrine Crate</div>
-              </div>
-            </div>
-            <a href="cases.html" class="btn btn-primary" style="padding:0.4rem 0.75rem;font-size:0.74rem;">Unbox</a>
-          </div>
-        ` : ''}
+        <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--accent-ct);margin-bottom:0.3rem;">CORE ROSTER: <span style="color:var(--text-primary);">${e.roster}</span></div>
+        <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--accent-gold);margin-bottom:0.65rem;">MILESTONES: <span style="color:var(--text-primary);">${e.trophies}</span></div>
+        <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;">${e.summary}</p>
       `;
-
-      // Render bottom strip
-      const stripEl = document.getElementById('team-map-strip');
-      stripEl.innerHTML = stops.map((s, idx) => `
-        <button
-          type="button"
-          class="team-pill-card ${idx === activeStepIdx ? 'active' : ''}"
-          data-strip-idx="${idx}"
-          style="--team-color:${s.color};"
-        >
-          <img src="${s.logo}" alt="${s.team}" />
-          <div style="text-align:left;">
-            <div style="font-family:var(--font-display);font-weight:700;font-size:0.85rem;text-transform:uppercase;">${s.short}</div>
-            <div style="font-family:var(--font-mono);font-size:0.66rem;color:var(--text-muted);">${s.years}</div>
-          </div>
-        </button>
-      `).join('');
-
-      stripEl.querySelectorAll('[data-strip-idx]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          stopAutoTour();
-          activeStepIdx = Number(btn.dataset.stripIdx);
-          renderTeamMap();
-        });
-      });
     }
 
-    function stopAutoTour() {
+    pinsHost.querySelectorAll('[data-era-idx]').forEach(btn => {
+      btn.addEventListener('click', () => renderEraDossier(Number(btn.dataset.eraIdx)));
+    });
+    document.getElementById('map-prev-btn').addEventListener('click', () => renderEraDossier(activeEraIdx - 1));
+    document.getElementById('map-next-btn').addEventListener('click', () => renderEraDossier(activeEraIdx + 1));
+    document.getElementById('map-tour-btn').addEventListener('click', (e) => {
       if (tourTimer) {
         clearInterval(tourTimer);
         tourTimer = null;
-        document.getElementById('play-tour-btn').textContent = 'Auto-Tour Dynasty \u25B6';
+        e.currentTarget.textContent = 'Auto-Tour: OFF';
+        e.currentTarget.classList.remove('active');
+      } else {
+        e.currentTarget.textContent = 'Auto-Tour: ON';
+        e.currentTarget.classList.add('active');
+        tourTimer = setInterval(() => renderEraDossier(activeEraIdx + 1), 2800);
       }
-    }
-
-    document.getElementById('prev-team-btn').addEventListener('click', () => {
-      stopAutoTour();
-      activeStepIdx = (activeStepIdx - 1 + stops.length) % stops.length;
-      renderTeamMap();
     });
+    renderEraDossier(activeEraIdx);
 
-    document.getElementById('next-team-btn').addEventListener('click', () => {
-      stopAutoTour();
-      activeStepIdx = (activeStepIdx + 1) % stops.length;
-      renderTeamMap();
-    });
-
-    document.getElementById('play-tour-btn').addEventListener('click', (e) => {
-      if (tourTimer) {
-        stopAutoTour();
-        return;
-      }
-      e.currentTarget.textContent = 'Pause Tour \u23F8';
-      tourTimer = setInterval(() => {
-        activeStepIdx = (activeStepIdx + 1) % stops.length;
-        renderTeamMap();
-      }, 2800);
-    });
-
-    renderTeamMap();
-
-    // --- AUTOGRAPH STICKER VAULT ---
-    const tierColors = {
-      'Mil-Spec': '#4b69ff',
-      'Restricted': '#8847ff',
-      'Classified': '#d32ce6',
-      'Covert': '#eb4b4b',
-      'Rare Special': '#ffd700'
+    // Live CS2 Crosshair & Sensitivity Lab
+    const xCanvas = document.getElementById('xhair-canvas');
+    const xCtx = xCanvas.getContext('2d');
+    const xState = {
+      gap: -3,
+      len: 2.5,
+      thick: 1,
+      color: '#00ff88',
+      dot: false,
+      mx: 360,
+      my: 202,
+      shots: 0,
+      hits: 0,
+      targets: [
+        { x: 180, y: 150, vx: 1.8, vy: 0.9, r: 18 },
+        { x: 420, y: 240, vx: -1.5, vy: 1.2, r: 16 },
+        { x: 560, y: 130, vx: 1.3, vy: -1.4, r: 20 }
+      ]
     };
-    document.getElementById('k-stickers-grid').innerHTML = k.autographs.map(st => `
-      <article class="skin-card" style="--rarity-color:${tierColors[st.tier] || '#f5a623'};">
-        <div style="display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:0.66rem;">
-          <span style="color:${tierColors[st.tier] || '#f5a623'};font-weight:700;">${st.tier}</span>
-          <span style="color:var(--text-muted);">${st.team}</span>
-        </div>
-        <img src="${st.image}" alt="${st.name}" />
-        <div style="font-size:0.82rem;font-weight:600;line-height:1.25;">${st.name}</div>
-      </article>
-    `).join('');
 
-    // --- 11-PHOTO GALLERY ---
-    document.getElementById('k-gallery-grid').innerHTML = k.gallery.map(item => `
-      <article class="map-card">
-        <div class="map-thumb" style="aspect-ratio:4/3;">
-          <img src="${item.src}" alt="${item.title}" style="object-position:center top;" />
-          <span class="tag tag-gold map-thumb-badge">${item.era}</span>
-        </div>
-        <div class="map-card-body">
-          <h3 style="font-size:1.1rem;margin:0;text-transform:uppercase;">${item.title}</h3>
-          <p style="margin:0;color:var(--text-secondary);font-size:0.86rem;">${item.caption}</p>
-        </div>
-      </article>
-    `).join('');
+    function drawCrosshairLab() {
+      const w = xCanvas.width, h = xCanvas.height;
+      xCtx.clearRect(0, 0, w, h);
 
-    // --- TIMELINE ---
-    const timelineEl = document.getElementById('k-timeline');
-    function renderTimeline(filter) {
-      const items = filter === 'majors'
-        ? k.timeline.filter(t => t.badge.includes('Major'))
-        : k.timeline;
+      // Tactical grid background
+      xCtx.fillStyle = '#090d16';
+      xCtx.fillRect(0, 0, w, h);
+      xCtx.strokeStyle = 'rgba(255,255,255,0.04)';
+      xCtx.lineWidth = 1;
+      for (let gx = 0; gx < w; gx += 40) { xCtx.beginPath(); xCtx.moveTo(gx, 0); xCtx.lineTo(gx, h); xCtx.stroke(); }
+      for (let gy = 0; gy < h; gy += 40) { xCtx.beginPath(); xCtx.moveTo(0, gy); xCtx.lineTo(w, gy); xCtx.stroke(); }
 
-      timelineEl.innerHTML = items.map(item => `
-        <article class="timeline-item">
-          <div class="timeline-head">
-            <div>
-              <span class="tag tag-gold">${item.years}</span>
-              <strong style="margin-left:0.5rem;font-family:var(--font-display);font-size:1.2rem;text-transform:uppercase;">${item.era} — ${item.team}</strong>
-            </div>
-            <span class="tag ${item.badge.includes('Major') ? 'tag-t' : 'tag-ct'}">${item.badge}</span>
-          </div>
-          <p style="margin:0;color:var(--text-secondary);font-size:0.95rem;">${item.summary}</p>
-        </article>
-      `).join('');
+      // Move & draw target bots
+      xState.targets.forEach(t => {
+        t.x += t.vx; t.y += t.vy;
+        if (t.x < t.r + 12 || t.x > w - t.r - 12) t.vx *= -1;
+        if (t.y < t.r + 12 || t.y > h - t.r - 12) t.vy *= -1;
+
+        xCtx.beginPath();
+        xCtx.arc(t.x, t.y, t.r, 0, Math.PI * 2);
+        xCtx.fillStyle = 'rgba(239, 68, 68, 0.28)';
+        xCtx.fill();
+        xCtx.lineWidth = 2;
+        xCtx.strokeStyle = '#ef4444';
+        xCtx.stroke();
+
+        xCtx.beginPath();
+        xCtx.arc(t.x, t.y, 5, 0, Math.PI * 2);
+        xCtx.fillStyle = '#f5a623';
+        xCtx.fill();
+      });
+
+      // Draw CS2 Crosshair at mouse
+      const gap = Math.max(0, 4 + xState.gap * 1.4);
+      const len = xState.len * 3.6;
+      const thick = Math.max(1.5, xState.thick * 1.8);
+      xCtx.fillStyle = xState.color;
+      xCtx.strokeStyle = '#000';
+      xCtx.lineWidth = 1;
+
+      const rects = [
+        [xState.mx - gap - len, xState.my - thick / 2, len, thick],
+        [xState.mx + gap, xState.my - thick / 2, len, thick],
+        [xState.mx - thick / 2, xState.my - gap - len, thick, len],
+        [xState.mx - thick / 2, xState.my + gap, thick, len]
+      ];
+      rects.forEach(([rx, ry, rw, rh]) => {
+        xCtx.fillRect(rx, ry, rw, rh);
+        xCtx.strokeRect(rx, ry, rw, rh);
+      });
+      if (xState.dot) {
+        xCtx.fillRect(xState.mx - thick / 2, xState.my - thick / 2, thick, thick);
+      }
+
+      requestAnimationFrame(drawCrosshairLab);
     }
-    renderTimeline('all');
+    drawCrosshairLab();
 
-    document.querySelectorAll('[data-era]').forEach(btn => {
+    xCanvas.addEventListener('mousemove', (e) => {
+      const r = xCanvas.getBoundingClientRect();
+      xState.mx = ((e.clientX - r.left) / r.width) * xCanvas.width;
+      xState.my = ((e.clientY - r.top) / r.height) * xCanvas.height;
+    });
+
+    xCanvas.addEventListener('mousedown', () => {
+      xState.shots += 1;
+      for (const t of xState.targets) {
+        const d = Math.hypot(xState.mx - t.x, xState.my - t.y);
+        if (d <= t.r + 2) {
+          xState.hits += 1;
+          t.x = 60 + Math.random() * (xCanvas.width - 120);
+          t.y = 60 + Math.random() * (xCanvas.height - 120);
+          break;
+        }
+      }
+      document.getElementById('xhair-hits').textContent = xState.hits;
+      document.getElementById('xhair-acc').textContent = `${Math.round((xState.hits / xState.shots) * 100)}%`;
+    });
+
+    document.getElementById('ctrl-gap').addEventListener('input', (e) => {
+      xState.gap = Number(e.target.value);
+      document.getElementById('val-gap').textContent = xState.gap;
+    });
+    document.getElementById('ctrl-len').addEventListener('input', (e) => {
+      xState.len = Number(e.target.value);
+      document.getElementById('val-len').textContent = xState.len;
+    });
+    document.getElementById('ctrl-thick').addEventListener('input', (e) => {
+      xState.thick = Number(e.target.value);
+      document.getElementById('val-thick').textContent = xState.thick;
+    });
+    document.querySelectorAll('[data-xcolor]').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('[data-era]').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('[data-xcolor]').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        renderTimeline(btn.dataset.era);
+        xState.color = btn.dataset.xcolor;
       });
     });
+    document.getElementById('ctrl-dot').addEventListener('click', (e) => {
+      xState.dot = !xState.dot;
+      e.currentTarget.textContent = `Center Dot: ${xState.dot ? 'ON' : 'OFF'}`;
+      e.currentTarget.classList.toggle('active', xState.dot);
+    });
+    document.getElementById('reset-xhair-btn').addEventListener('click', () => {
+      xState.gap = -3; xState.len = 2.5; xState.thick = 1; xState.color = '#00ff88'; xState.dot = false;
+      document.getElementById('ctrl-gap').value = -3; document.getElementById('val-gap').textContent = '-3';
+      document.getElementById('ctrl-len').value = 2.5; document.getElementById('val-len').textContent = '2.5';
+      document.getElementById('ctrl-thick').value = 1; document.getElementById('val-thick').textContent = '1';
+      document.getElementById('ctrl-dot').textContent = 'Center Dot: OFF';
+      document.getElementById('ctrl-dot').classList.remove('active');
+    });
+    document.getElementById('copy-xhair-btn').addEventListener('click', (e) => {
+      const code = document.getElementById('xhair-code-display').textContent;
+      navigator.clipboard?.writeText(code);
+      const btn = e.currentTarget;
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = 'Copy CS2 Code'; }, 1500);
+    });
 
-    // --- TRAITS ---
-    document.getElementById('k-traits').innerHTML = k.traits.map(tr => `
-      <article class="panel panel-accent">
-        <span class="tag tag-ct" style="margin-bottom:0.6rem;">${tr.tag}</span>
-        <h3 style="font-size:1.15rem;margin-bottom:0.4rem;">${tr.title}</h3>
-        <p style="color:var(--text-secondary);font-size:0.9rem;margin:0;">${tr.desc}</p>
+    // Sticker Vault
+    document.getElementById('k-sticker-vault').innerHTML = k.autographs.map(s => `
+      <div class="sticker-card">
+        <img src="${s.image}" alt="${s.name}" />
+        <div style="font-family:var(--font-display);font-size:0.86rem;font-weight:700;line-height:1.2;">${s.name}</div>
+        <span class="tag tag-gold">${s.team}</span>
+      </div>
+    `).join('');
+
+    // Photo Gallery + Lightbox
+    const galleryEl = document.getElementById('k-gallery');
+    const lb = document.getElementById('k-lightbox');
+    galleryEl.innerHTML = k.gallery.map((g, i) => `
+      <article class="gallery-card" data-gidx="${i}">
+        <img src="${g.src}" alt="${g.title}" />
+        <div style="padding:0.9rem;">
+          <span class="tag tag-gold" style="margin-bottom:0.4rem;">${g.era}</span>
+          <h3 style="margin:0 0 0.25rem;font-size:1rem;">${g.title}</h3>
+          <p style="margin:0;font-size:0.82rem;color:var(--text-secondary);">${g.caption}</p>
+        </div>
       </article>
     `).join('');
 
-    // --- 6-QUESTION QUIZ ---
+    galleryEl.querySelectorAll('[data-gidx]').forEach(card => {
+      card.addEventListener('click', () => {
+        const g = k.gallery[Number(card.dataset.gidx)];
+        document.getElementById('lb-img').src = g.src;
+        document.getElementById('lb-title').textContent = g.title;
+        document.getElementById('lb-caption').textContent = `${g.era} — ${g.caption}`;
+        lb.classList.add('open');
+      });
+    });
+    document.getElementById('lb-close').addEventListener('click', () => lb.classList.remove('open'));
+    lb.addEventListener('click', (e) => { if (e.target === lb) lb.classList.remove('open'); });
+
+    // Lore Quiz
     const quizEl = document.getElementById('k-quiz');
     const answered = {};
     function updateQuizScore() {

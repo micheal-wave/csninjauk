@@ -5,32 +5,29 @@
 
     const links = [
       { id: 'home', label: 'Shrine HQ', href: 'index.html' },
-      { id: 'karrigan', label: 'karrigan & Team Map', href: 'karrigan.html' },
-      { id: 'cases', label: 'Sticker Crate & Cases', href: 'cases.html' },
+      { id: 'karrigan', label: 'karrigan Shrine', href: 'karrigan.html' },
+      { id: 'maps', label: 'Maps & Lineups', href: 'maps.html' },
+      { id: 'training', label: 'IGL Lab', href: 'training.html' },
       { id: 'game', label: 'Guess the Map', href: 'guess-the-map.html' },
-      { id: 'maps', label: 'IGL Map Playbook', href: 'maps.html' }
-    ];
-
-    const quotes = (window.CSNINJA_DATA && window.CSNINJA_DATA.karrigan && window.CSNINJA_DATA.karrigan.quotes) || [
-      '"From Antwerp 2022 to Cologne 2026—never bet against karrigan in front of a roaring arena."'
+      { id: 'cases', label: 'Case & Craft', href: 'cases.html' }
     ];
 
     host.innerHTML = `
       <header class="site-header" id="site-header">
         <div class="topbar-meta">
           <div class="container topbar-inner">
-            <span class="host-badge"><span class="pulse-dot"></span> SHRINE NODE: CSNINJA // 2X MAJOR CHAMPION FINN "KARRIGAN" ANDERSEN</span>
-            <span id="topbar-karrigan-quote" style="color:var(--text-secondary);">${quotes[0]}</span>
+            <span class="host-badge"><span class="pulse-dot"></span> NODE: CSNINJA // THE KARRIGAN SHRINE</span>
+            <span>2x MAJOR CHAMPION &bull; ANTWERP '22 &bull; COLOGNE '26 &bull; INTEL GRAND SLAM S4 &bull; TEAM FALCONS IGL</span>
           </div>
         </div>
         <div class="container nav-inner">
-          <a href="index.html" class="brand-logo" aria-label="CSninja karrigan Shrine Home">
-            <div class="brand-mark" style="overflow:hidden;padding:2px;">
-              <img src="assets/images/karrigan.png" alt="karrigan" style="width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:6px;" />
+          <a href="index.html" class="brand-logo" aria-label="Counter Strike Ninja Home">
+            <div class="brand-mark">
+              <img src="assets/images/karrigan/karrigan-falcons-headshot.jpg" alt="karrigan" style="width:100%;height:100%;object-fit:cover;border-radius:6px;" />
             </div>
             <div class="brand-text">
-              <span class="brand-title">CSninja // karrigan</span>
-              <span class="brand-sub">the architect shrine</span>
+              <span class="brand-title">CSNinja // karrigan</span>
+              <span class="brand-sub">the architect shrine &amp; cs2 lab</span>
             </div>
           </a>
 
@@ -41,7 +38,7 @@
           </nav>
 
           <div class="nav-cta-wrap">
-            <a href="cases.html" class="nav-cta">Sticker Crate</a>
+            <a href="cases.html" class="nav-cta">Shrine Capsule</a>
           </div>
 
           <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false">
@@ -52,16 +49,6 @@
         </div>
       </header>
     `;
-
-    // Cycle topbar karrigan quotes every 7 seconds
-    let idx = 0;
-    const tickerEl = document.getElementById('topbar-karrigan-quote');
-    if (tickerEl && quotes.length > 1) {
-      setInterval(() => {
-        idx = (idx + 1) % quotes.length;
-        tickerEl.textContent = quotes[idx];
-      }, 7000);
-    }
 
     const btn = document.getElementById('mobile-menu-btn');
     const header = document.getElementById('site-header');
@@ -80,17 +67,18 @@
       <footer class="site-footer">
         <div class="container footer-grid">
           <div>
-            <strong style="font-family:var(--font-display);letter-spacing:0.06em;color:var(--text-primary);text-transform:uppercase;">CSninja — The Finn "karrigan" Andersen Shrine</strong>
+            <strong style="font-family:var(--font-display);letter-spacing:0.06em;color:var(--text-primary);text-transform:uppercase;">Counter Strike Ninja // karrigan Shrine</strong>
             <div style="font-family:var(--font-mono);font-size:0.76rem;color:var(--text-muted);margin-top:0.25rem;">
-              Dedicated to <span style="color:var(--accent-gold);">2x Major Champion karrigan</span> · Team History World Map, Downloadable Sticker Crate & Guess the Map.
+              Hosted at <span style="color:var(--accent-gold);">csninja</span> · Dedicated to Finn "karrigan" Andersen · Team History Map · CS2 IGL Lab · Guess the Map · Case &amp; Sticker Craft.
             </div>
           </div>
           <div class="footer-links">
             <a href="index.html">csninja://shrine</a>
-            <a href="karrigan.html#team-map">csninja://team-map</a>
-            <a href="cases.html">csninja://sticker-crate</a>
-            <a href="guess-the-map.html">csninja://guess-igl</a>
-            <a href="maps.html">csninja://playbook</a>
+            <a href="karrigan.html">csninja://team-map</a>
+            <a href="maps.html">csninja://lineups</a>
+            <a href="training.html">csninja://igl-lab</a>
+            <a href="guess-the-map.html">csninja://guess-unlimited</a>
+            <a href="cases.html">csninja://cases-craft</a>
           </div>
         </div>
       </footer>

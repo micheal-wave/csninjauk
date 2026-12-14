@@ -3,13 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>karrigan's CS2 Map Playbook & Callouts — CSninja</title>
-  <meta name="description" content="Explore karrigan's tactical playbook across 12 CS2 maps on CSninja: interactive radar blueprints, callouts, smoke setups, and mid-round calling protocols." />
+  <title>CS2 Maps &amp; karrigan Utility Lineups — CSNinja</title>
+  <meta name="description" content="Explore CS2 maps with clickable grenade lineup pins on tactical radars: karrigan's signature smokes, mollies, and flashes with stand-point, aim-point, and jump-throw cues." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
-  <link rel="icon" type="image/x-icon" href="assets/images/karrigan.ico">
 </head>
 <body>
   <div id="site-header-mount"></div>
@@ -18,13 +17,13 @@
     <div class="container">
       <div class="section-header">
         <div>
-          <span class="eyebrow">csninja://playbook // karrigan tactical atlas</span>
-          <h1 class="section-title">karrigan's CS2 Map Playbook</h1>
+          <span class="eyebrow">csninja://maps // karrigan utility &amp; radar atlas</span>
+          <h1 class="section-title">CS2 Maps &amp; Interactive Utility Lineups</h1>
           <p class="section-desc">
-            Select any arena below to inspect its interactive tactical radar, site callouts, CT/T splits, and how Finn "karrigan" Andersen breaks defenses on the big stage.
+            Select any map below, then click the <strong>S</strong> (Smoke), <strong>M</strong> (Molly), or <strong>F</strong> (Flash) pins on the tactical radar to inspect karrigan's exact stand-point, aim-point, and throw cue.
           </p>
         </div>
-        <a href="guess-the-map.html" class="btn btn-primary">Test Your Map IQ</a>
+        <a href="guess-the-map.html" class="btn btn-primary">Test Yourself in Guess the Map</a>
       </div>
 
       <!-- Interactive Inspector -->
@@ -50,23 +49,69 @@
     CSNINJA_UI.renderHeader('maps');
     CSNINJA_UI.renderFooter();
 
+    const LINEUPS = {
+      mirage: [
+        { type: 'smoke', code: 'S', x: 46, y: 40, name: 'Mid Window Smoke', stand: 'T-Spawn Trash Can corner', aim: 'Top-right corner of the apartment antenna', cue: 'Hold D + Jump-Throw' },
+        { type: 'smoke', code: 'S', x: 58, y: 54, name: 'Jungle / Connector Smoke', stand: 'A-Ramp brick ledge', aim: 'Gap between palace roof & wood beam', cue: 'Standing Left-Click Throw' },
+        { type: 'molly', code: 'M', x: 24, y: 26, name: 'B Bench / Van Molly', stand: 'B Apartments Window', aim: 'Above wooden shutter frame', cue: 'Running Left-Click Throw' }
+      ],
+      nuke: [
+        { type: 'smoke', code: 'S', x: 34, y: 74, name: 'Outside Cross Wall #1', stand: 'T-Roof Silo corner', aim: 'Top of blue crane cable', cue: 'Jump-Throw' },
+        { type: 'smoke', code: 'S', x: 56, y: 74, name: 'Outside Cross Wall #2', stand: 'T-Roof Silo corner', aim: 'Right edge of Garage roof vent', cue: 'Jump-Throw' },
+        { type: 'molly', code: 'M', x: 48, y: 38, name: 'A-Site Hut Roof Molly', stand: 'Lobby Squeaky door', aim: 'Skylight frame above Hut', cue: 'Running Left-Click Throw' }
+      ],
+      inferno: [
+        { type: 'smoke', code: 'S', x: 32, y: 20, name: 'B Coffins Smoke', stand: 'Banana Half-Wall', aim: 'Tip of the church spire', cue: 'Standing Jump-Throw' },
+        { type: 'smoke', code: 'S', x: 46, y: 22, name: 'B CT Spawn Smoke', stand: 'Banana Car logs', aim: 'Middle chimney brick', cue: 'Standing Left-Click Throw' },
+        { type: 'molly', code: 'M', x: 26, y: 24, name: 'New Box / Dark Molly', stand: 'Banana Half-Wall', aim: 'Left edge of roof tiles', cue: 'Standing Left-Click Throw' }
+      ],
+      dust2: [
+        { type: 'smoke', code: 'S', x: 50, y: 44, name: 'Mid Xbox Smoke', stand: 'T-Spawn Suicide ledge', aim: 'Top-left of Mid arch shadow', cue: 'Jump-Throw' },
+        { type: 'flash', code: 'F', x: 78, y: 52, name: 'Long A Pop Flash', stand: 'Long Doors outside wall', aim: 'Above blue dumpster corner', cue: 'Running Left-Click Throw' }
+      ],
+      ancient: [
+        { type: 'smoke', code: 'S', x: 50, y: 34, name: 'Mid Red Room Smoke', stand: 'T-Spawn stone pillar', aim: 'Center leaf above arch', cue: 'Jump-Throw' },
+        { type: 'molly', code: 'M', x: 60, y: 36, name: 'Cave / Jaguar Molly', stand: 'Top Mid Ruins', aim: 'Upper stone ledge of Cave', cue: 'Running Left-Click Throw' }
+      ],
+      anubis: [
+        { type: 'smoke', code: 'S', x: 36, y: 46, name: 'B Connector (Dark) Smoke', stand: 'Canal Water corner', aim: 'Top of sandstone archway', cue: 'Standing Left-Click Throw' },
+        { type: 'smoke', code: 'S', x: 72, y: 26, name: 'A Heaven Smoke', stand: 'A-Main Fountain', aim: 'Right corner of wooden balcony', cue: 'Jump-Throw' }
+      ],
+      cache: [
+        { type: 'smoke', code: 'S', x: 52, y: 36, name: 'Z-Connector Smoke', stand: 'Mid Garage truck', aim: 'Top of white vent pipe', cue: 'Jump-Throw' },
+        { type: 'molly', code: 'M', x: 72, y: 26, name: 'A Quad / NBK Molly', stand: 'A-Main Squeaky wall', aim: 'Metal girder above Quad', cue: 'Running Left-Click Throw' }
+      ]
+    };
+
     const maps = CSNINJA_DATA.maps;
-    const mapIntel = CSNINJA_DATA.karrigan.mapIntel || {};
+    const kIntel = CSNINJA_DATA.karrigan.mapIntel;
     const inspectorEl = document.getElementById('map-inspector');
     const gridEl = document.getElementById('maps-grid');
     let activeFilter = 'All';
     let selectedMapId = (window.location.hash || '').replace('#', '') || 'mirage';
     if (!maps.some(m => m.id === selectedMapId)) selectedMapId = 'mirage';
+    let selectedLineupIdx = 0;
+
+    function getMapLineups(map) {
+      return LINEUPS[map.id] || [
+        { type: 'smoke', code: 'S', x: 50, y: 40, name: `${map.name} Default Mid Smoke`, stand: 'T-Spawn / Mid Approach', aim: 'Upper skyline reference above Mid choke', cue: 'Jump-Throw' },
+        { type: 'molly', code: 'M', x: 68, y: 30, name: `${map.name} Site Clear Molly`, stand: 'Main Execute Entry', aim: 'Back-site corner wall bounce', cue: 'Left-Click Throw' }
+      ];
+    }
 
     function renderInspector(map) {
-      const intel = mapIntel[map.id];
+      const lineups = getMapLineups(map);
+      if (selectedLineupIdx >= lineups.length) selectedLineupIdx = 0;
+      const activeLineup = lineups[selectedLineupIdx];
+      const intel = kIntel[map.id] || { org: 'karrigan Playbook', call: map.karriganNote };
+
       inspectorEl.innerHTML = `
         <div class="inspector-grid">
           <div>
             <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;margin-bottom:0.75rem;">
               <span class="tag ${map.pool === 'Active Duty' ? 'tag-gold' : 'tag-ct'}">${map.pool}</span>
               <span class="tag">${map.code}</span>
-              ${intel ? `<span class="tag tag-t">${intel.org}</span>` : ''}
+              <span class="tag tag-t">${intel.org}</span>
             </div>
             <h2 style="font-size:2.1rem;text-transform:uppercase;margin-bottom:0.4rem;">${map.name}</h2>
             <p style="color:var(--text-secondary);margin-bottom:1.1rem;">${map.focus}</p>
@@ -86,11 +131,11 @@
               </div>
             </div>
 
-            <div class="panel" style="padding:1rem;border-left:3px solid var(--accent-crimson);display:flex;gap:0.85rem;align-items:flex-start;">
-              <img src="assets/images/karrigan/karrigan-falcons-headshot.jpg" alt="karrigan" style="width:46px;height:46px;border-radius:6px;object-fit:cover;object-position:center top;flex-shrink:0;" />
+            <div class="coach-cam">
+              <img src="assets/images/karrigan/karrigan-falcons-headshot.jpg" alt="karrigan" />
               <div>
-                <strong style="font-family:var(--font-mono);font-size:0.74rem;color:#fca5a5;text-transform:uppercase;">karrigan's Playbook Call</strong>
-                <p style="margin:0.35rem 0 0;color:var(--text-secondary);font-size:0.9rem;">${map.karriganNote}</p>
+                <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--accent-gold);">KARRIGAN'S SIGNATURE CALL</div>
+                <p style="margin:0.2rem 0 0;color:var(--text-primary);font-size:0.88rem;">${intel.call}</p>
               </div>
             </div>
           </div>
@@ -98,10 +143,32 @@
           <div>
             <div class="radar-box">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.6rem;font-family:var(--font-mono);font-size:0.74rem;color:var(--text-muted);">
-                <span>TACTICAL RADAR SCHEMATIC</span>
+                <span>INTERACTIVE UTILITY RADAR (CLICK PINS)</span>
                 <span>${map.code.toUpperCase()}</span>
               </div>
-              ${CSNINJA_UI.renderRadarSvg(map, { showLabels: true })}
+              <div style="position:relative;">
+                ${CSNINJA_UI.renderRadarSvg(map, { showLabels: true })}
+                ${lineups.map((l, idx) => `
+                  <button
+                    type="button"
+                    class="grenade-pin ${l.type} ${idx === selectedLineupIdx ? 'active' : ''}"
+                    data-lineup-idx="${idx}"
+                    title="${l.name}"
+                    style="left:${l.x}%;top:${l.y}%;"
+                  >${l.code}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="panel panel-accent" style="margin-top:0.9rem;padding:1rem;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.4rem;">
+                <strong style="font-family:var(--font-display);font-size:1.1rem;color:var(--accent-gold);">${activeLineup.name}</strong>
+                <span class="tag tag-gold">${activeLineup.cue}</span>
+              </div>
+              <div style="font-family:var(--font-mono);font-size:0.76rem;color:var(--text-secondary);display:grid;gap:0.25rem;">
+                <div><strong style="color:var(--accent-ct);">STAND:</strong> ${activeLineup.stand}</div>
+                <div><strong style="color:var(--accent-emerald);">AIM:</strong> ${activeLineup.aim}</div>
+              </div>
             </div>
 
             <div class="callout-list">
@@ -118,14 +185,16 @@
                 <div class="callout-chips">${map.callouts.mid.map(c => `<span class="callout-chip">${c}</span>`).join('')}</div>
               </div>
             </div>
-
-            <div class="panel" style="margin-top:0.9rem;padding:1rem;">
-              <strong style="font-family:var(--font-mono);font-size:0.74rem;color:var(--accent-gold);text-transform:uppercase;">Essential Utility Setup</strong>
-              <p style="margin:0.35rem 0 0;color:var(--text-secondary);font-size:0.9rem;">${map.proUtility}</p>
-            </div>
           </div>
         </div>
       `;
+
+      inspectorEl.querySelectorAll('[data-lineup-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedLineupIdx = Number(btn.dataset.lineupIdx);
+          renderInspector(map);
+        });
+      });
     }
 
     function renderGrid() {
@@ -144,7 +213,7 @@
             <p style="color:var(--text-secondary);font-size:0.88rem;margin:0;">${m.tagline}</p>
             <div style="margin-top:auto;padding-top:0.6rem;display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:0.72rem;color:var(--accent-gold);">
               <span>${m.setting}</span>
-              <span>INSPECT →</span>
+              <span>LINEUPS &rarr;</span>
             </div>
           </div>
         </article>
@@ -153,6 +222,7 @@
       gridEl.querySelectorAll('[data-map-id]').forEach(card => {
         card.addEventListener('click', () => {
           selectedMapId = card.dataset.mapId;
+          selectedLineupIdx = 0;
           window.history.replaceState(null, '', `#${selectedMapId}`);
           const found = maps.find(m => m.id === selectedMapId);
           if (found) renderInspector(found);
