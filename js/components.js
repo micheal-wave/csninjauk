@@ -8,6 +8,7 @@
       { id: 'karrigan', label: 'karrigan Shrine', href: 'karrigan.html' },
       { id: 'maps', label: 'Maps & Lineups', href: 'maps.html' },
       { id: 'training', label: 'IGL Lab', href: 'training.html' },
+      { id: 'karrillion', label: 'Karrillion', href: 'karrillion.html' },
       { id: 'game', label: 'Guess the Map', href: 'guess-the-map.html' },
       { id: 'cases', label: 'Case & Craft', href: 'cases.html' }
     ];
@@ -77,6 +78,7 @@
             <a href="karrigan.html">csninja://team-map</a>
             <a href="maps.html">csninja://lineups</a>
             <a href="training.html">csninja://igl-lab</a>
+            <a href="karrillion.html">csninja://karrillion</a>
             <a href="guess-the-map.html">csninja://guess-unlimited</a>
             <a href="cases.html">csninja://cases-craft</a>
           </div>
